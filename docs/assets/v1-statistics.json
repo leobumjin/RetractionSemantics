@@ -1,0 +1,115 @@
+{
+  "version": "v1",
+  "status": "validated_candidate",
+  "source_run": "support1to2-no-rhp-20261020-001",
+  "graphs": 50,
+  "queries": 3252,
+  "revision_queries": 1752,
+  "support_modes": 1,
+  "difficulty_levels": 1,
+  "tasks": 4,
+  "splits": {
+    "train": 30,
+    "validation": 10,
+    "test": 10
+  },
+  "queries_per_task": {
+    "backward_retraction": 400,
+    "forward_retraction": 116,
+    "inference": 1500,
+    "recomputation": 1236
+  },
+  "belief_bases": 50,
+  "revision_cases": 200,
+  "query_schema": "symrev_v1_rule_statement_queries_v1",
+  "semantics": "symret_v1_support1to2_no_rhp_v1",
+  "selection": {
+    "strata": 1300,
+    "selected": 1752,
+    "shortfall": 848,
+    "empty_strata": 282
+  },
+  "query_selection": {
+    "policy": "initial_governing_route_cap2_v1",
+    "forward_backward": "on_path only; max 2 per BM/BU",
+    "recompute": "on_path/off_path; max 2 per BM/BU",
+    "inference": "all nodes",
+    "path": "initial governing ancestry of CF plus initial governing descendants; forward uses descendants, backward uses ancestors",
+    "missing_strata": "leave empty; report shortfall"
+  },
+  "restoration_policy": "latest_valid",
+  "graph_type": "layered_DAG",
+  "parallel_edges": false,
+  "intermediate_computation": false,
+  "cf_policy": "additive_external_before_retraction_and_protected",
+  "recomputation_policy": "cf_triggered_truth_changes_only",
+  "workload_node_ranges": {
+    "inference": {
+      "min": 30,
+      "max": 30
+    },
+    "forward_retraction": {
+      "min": 4,
+      "max": 15
+    },
+    "backward_retraction": {
+      "min": 5,
+      "max": 26
+    },
+    "recomputation": {
+      "min": 1,
+      "max": 15
+    }
+  },
+  "cells": {
+    "test/mixed/fixed": 10,
+    "train/mixed/fixed": 30,
+    "validation/mixed/fixed": 10
+  },
+  "labels_by_step_and_cut": {
+    "backward_retraction/cut=0.5/BM": 100,
+    "backward_retraction/cut=1.0/BM": 50,
+    "backward_retraction/cut=1.0/BU": 50,
+    "backward_retraction/cut=1.5/BM": 50,
+    "backward_retraction/cut=1.5/BU": 50,
+    "backward_retraction/cut=2.0/BU": 100,
+    "forward_retraction/none/BM": 44,
+    "forward_retraction/none/BU": 72,
+    "inference/none/BM": 250,
+    "inference/none/BU": 1250,
+    "recomputation/cut=0.5/BM": 200,
+    "recomputation/cut=0.5/BU": 109,
+    "recomputation/cut=1.0/BM": 200,
+    "recomputation/cut=1.0/BU": 109,
+    "recomputation/cut=1.5/BM": 200,
+    "recomputation/cut=1.5/BU": 109,
+    "recomputation/cut=2.0/BM": 200,
+    "recomputation/cut=2.0/BU": 109
+  },
+  "graph_width": 5,
+  "graph_depth": 6,
+  "nodes_per_graph": 30,
+  "rhp_enabled": false,
+  "rhp_policy_audit": {
+    "rhp_enabled": false,
+    "graphs": 50,
+    "cut_cases": 200,
+    "new_records_during_retraction": {
+      "forward_retraction": 0,
+      "backward_retraction": 0
+    },
+    "value_restorations_to_T_or_F": {
+      "forward_retraction": 152,
+      "backward_retraction": 39
+    },
+    "independent_audit": true
+  },
+  "support_range": [
+    1,
+    2
+  ],
+  "initial_support_counts": {
+    "1": 623,
+    "2": 627
+  }
+}

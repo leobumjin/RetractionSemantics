@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SymRet: symbolic graph data for belief retraction and revision."><title>SymRet</title><link rel="stylesheet" href="styles.css?v=18"></head>
+<body><main>
+<header class="home-hero"><h1><span class="home-brand-row"><span class="home-brand">SymRet</span><span class="brand-logo hero-brand-logo"><img src="assets/logo.webp" alt="" width="1254" height="1254" decoding="async" loading="lazy"></span></span><span class="home-brand-subtitle">Symbolic Retraction</span></h1><p class="lead">A dataset for rule propagation, belief retraction,<br class="hero-lead-break"> and counterfactual rule propagation on symbolic graphs.</p><div class="home-hero-links"><a href="rules/">Rule Statement <span aria-hidden="true">↗</span></a><a href="tasks/">Task Statement <span aria-hidden="true">↗</span></a></div></header>
+
+<section class="process" aria-label="Belief revision demo">
+<div class="demo-playback"><button id="play-process" type="button" aria-pressed="true" aria-label="Stop playback">Ⅱ Playing</button></div>
+<div class="graph-scroll"><svg id="revision-graph" viewBox="0 0 1040 458" role="img" aria-labelledby="graph-title graph-description"><title id="graph-title">Symbolic revision process</title><desc id="graph-description">A → C → D splits into two paths: the upper D → E → F path is blocked and retracted; the lower D → G → H path is recomputed from D’s new false value.</desc></svg></div>
+<div class="process-steps" role="group" aria-label="Graph stages"></div>
+
+
+<noscript><p>Enable JavaScript to step through the graph: infer → retract D (T → F) → backward retraction, forward retraction and recomputation.</p></noscript>
+</section>
+
+<section class="dataset-statistics" aria-labelledby="statistics-title">
+<h2 id="statistics-title">Dataset Versions</h2>
+<div class="statistics-scroll" role="region" aria-label="Dataset versions" tabindex="0"><table>
+<caption>Validated evaluation candidates · Unreleased</caption>
+<thead><tr><th scope="col">Version</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Support</th><th scope="col">Backward-RHP</th><th scope="col">Forward-RHP</th><th scope="col">Graphs</th><th scope="col">Questions</th></tr></thead>
+<tbody><tr><th scope="row"><a href="v1/">v1</a></th><td>5</td><td>6</td><td>1–2</td><td>None</td><td>None</td><td><a href="v1/#graph-explorer">50</a></td><td>3,252</td></tr></tbody>
+</table></div>
+</section>
+</main><footer class="site-copyright">© 2026 Bumjin Park. All rights reserved.</footer><script src="process.js?v=7"></script></body></html>

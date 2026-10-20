@@ -1,0 +1,27 @@
+{
+  "latest": null,
+  "versions": {
+    "v1": {
+      "status": "development",
+      "data": "data/v1",
+      "pipeline": "versions/v1/generation",
+      "manifest": "versions/v1/manifest.json",
+      "metadata": "versions/v1/metadata",
+      "schema": "versions/v1/SCHEMA.md",
+      "label_source": "symbolic_oracle",
+      "rhp_enabled": false
+    },
+    "v2": {
+      "status": "archived",
+      "data": "data/v2",
+      "pipeline": "versions/v2/generation",
+      "manifest": "versions/v2/manifest.json",
+      "metadata": "versions/v2/metadata",
+      "schema": "versions/v2/SCHEMA.md",
+      "label_source": "symbolic_oracle"
+    }
+  },
+  "active_versions": [
+    "v1"
+  ]
+}

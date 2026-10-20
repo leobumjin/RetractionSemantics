@@ -1,0 +1,28 @@
+{
+  "seed": 20261019,
+  "graphs_per_cell": {
+    "train": 5,
+    "validation": 1,
+    "test": 1
+  },
+  "graph_counts": {
+    "train/single/easy": 5,
+    "train/single/normal": 5,
+    "train/single/hard": 5,
+    "train/multi/easy": 5,
+    "train/multi/normal": 5,
+    "train/multi/hard": 5,
+    "validation/single/easy": 2,
+    "validation/single/normal": 2,
+    "validation/single/hard": 1,
+    "validation/multi/easy": 1,
+    "validation/multi/normal": 2,
+    "validation/multi/hard": 2,
+    "test/single/easy": 2,
+    "test/single/normal": 1,
+    "test/single/hard": 2,
+    "test/multi/easy": 2,
+    "test/multi/normal": 2,
+    "test/multi/hard": 1
+  }
+}

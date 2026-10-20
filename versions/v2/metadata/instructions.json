@@ -1,0 +1,52 @@
+{
+  "query_schema": "symrev_v2_rule_statement_queries_v1",
+  "instruction": "Each ordered node pair has at most one signed unary rule. The graph is a layered DAG; process nodes in dependency order and incoming rules in numeric rule-ID order. Initialize ordered base facts; unspecified nodes are U. Retain every activation in history. The newest valid record governs, including surviving same-valued support. Freeze the CF target's initial governing ancestry. Add the opposite CF value as the newest external record, without a rule justification or discarding prior history; protect it throughout revision. Forward retraction invalidates rule support whose signed premise no longer matches and restores surviving history. No newly applicable rules fire. Backward cuts are cumulative: 0.5 disables the target's incoming governing rule; 1.0 also purges the predecessor's initial signed literal; 1.5 also disables the next upstream edge; 2.0 also purges the next upstream initial signed literal. An edge cut does not purge its source. A signed-literal cut disables incoming rules and base facts of that polarity while preserving opposite support. Maintain dependent support without creating new records. Final computation seeds only the assigned CF target, fires matching outgoing rules, and continues from a head only if its resolved T/F/U value changes. Same-valued new support stops propagation. Restored values from retraction are not separate inference seeds. Keep justifications for rule conclusions. Step 1 compares base with inference; step 2 compares target_assignment with forward_retraction; step 3 compares forward_retraction with backward_retraction; step 4 compares backward_retraction with recomputation. Return only {\"value_changed\": true} or {\"value_changed\": false}. BM means unchanged endpoint values; BU means different T/F/U endpoints. Labels and workload are analysis metadata, excluded from model input.",
+  "answer_format": {
+    "value_changed": "boolean"
+  },
+  "query_type_definition": {
+    "BM": "value unchanged within this step",
+    "BU": "value changed within this step"
+  },
+  "steps": {
+    "1_base_infer": {
+      "before": "base",
+      "after": "inference"
+    },
+    "2_forward_retract": {
+      "before": "target_assignment",
+      "after": "forward_retraction"
+    },
+    "3_backward_retract": {
+      "before": "forward_retraction",
+      "after": "backward_retraction"
+    },
+    "4_recompute": {
+      "before": "backward_retraction",
+      "after": "recomputation"
+    }
+  },
+  "backward_retraction_types": [
+    "cut=0.5",
+    "cut=1.0",
+    "cut=1.5",
+    "cut=2.0"
+  ],
+  "aggregation_rule": "recency",
+  "cf_policy": "additive_external_before_retraction_and_protected",
+  "restoration_policy": "latest_valid",
+  "graph_type": "layered_DAG",
+  "intermediate_computation": false,
+  "parallel_edges": false,
+  "max_edges_per_directed_pair": 1,
+  "query_selection": {
+    "policy": "initial_governing_route_cap2_v1",
+    "forward_backward": "on_path only; max 2 per BM/BU",
+    "recompute": "on_path/off_path; max 2 per BM/BU",
+    "inference": "all nodes",
+    "path": "initial governing ancestry of CF plus initial governing descendants; forward uses descendants, backward uses ancestors",
+    "missing_strata": "leave empty; report shortfall"
+  },
+  "recomputation_policy": "cf_triggered_truth_changes_only",
+  "rule_contract": "symrev_rule_statement_v1_additive_cf_v1"
+}

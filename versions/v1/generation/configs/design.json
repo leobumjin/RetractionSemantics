@@ -1,0 +1,62 @@
+{
+  "version": "v1",
+  "semantics": "symret_v1_support1to2_no_rhp_v1",
+  "support_modes": [
+    "mixed"
+  ],
+  "difficulties": {
+    "fixed": {
+      "width": [
+        5,
+        5
+      ],
+      "depth": [
+        6,
+        6
+      ],
+      "topology": "primary lanes with an independently sampled optional alternative support per derived node"
+    }
+  },
+  "depth_unit": "number_of_layers_including_base",
+  "width_unit": "nodes_per_layer",
+  "rule_body": "one signed literal; each derived node has one or two initial valid independent justifications",
+  "target_layer": "floor((depth-1)/2), zero-based",
+  "restoration": "newest surviving valid support, regardless of polarity",
+  "order": [
+    "inference",
+    "target_assignment",
+    "forward_retraction",
+    "backward_retraction",
+    "recomputation"
+  ],
+  "split_unit": "graph_fingerprint",
+  "backward_cut_depths": [
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "query_schema": "symrev_v1_rule_statement_queries_v1",
+  "question": "phase-local resolved-value change (BM/BU), not belief-record invalidation",
+  "setting": "fixed_5x6_support1to2_no_rhp",
+  "graph_type": "layered_DAG",
+  "intermediate_computation": false,
+  "parallel_edges": false,
+  "max_edges_per_directed_pair": 1,
+  "restoration_policy": "latest_valid",
+  "query_selection": {
+    "policy": "initial_governing_route_cap2_v1",
+    "forward_backward": "on_path only; max 2 per BM/BU",
+    "recompute": "on_path/off_path; max 2 per BM/BU",
+    "inference": "all nodes",
+    "path": "initial governing ancestry of CF plus initial governing descendants; forward uses descendants, backward uses ancestors",
+    "missing_strata": "leave empty; report shortfall"
+  },
+  "recomputation_policy": "cf_triggered_truth_changes_only",
+  "initial_support": {
+    "min": 1,
+    "max": 2,
+    "scope": "per_derived_node",
+    "distribution": "independent_uniform"
+  }
+}

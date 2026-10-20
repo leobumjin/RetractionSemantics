@@ -1,0 +1,35 @@
+{
+  "easy": {
+    "width": [
+      3,
+      3
+    ],
+    "depth": [
+      5,
+      5
+    ],
+    "topology": "parallel primary lanes; adjacent-layer alternative support in multi mode"
+  },
+  "normal": {
+    "width": [
+      4,
+      5
+    ],
+    "depth": [
+      5,
+      6
+    ],
+    "topology": "parallel primary lanes with adjacent-layer alternative support"
+  },
+  "hard": {
+    "width": [
+      5,
+      7
+    ],
+    "depth": [
+      5,
+      7
+    ],
+    "topology": "parallel primary lanes with alternative support and optional skip-layer dependencies"
+  }
+}

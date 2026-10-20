@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="SymRev Task Statement: model inputs, four phase-local questions, answer format and evaluation protocol."><title>Task Statement · SymRet</title><link rel="stylesheet" href="../styles.css?v=18"><link rel="stylesheet" href="tasks.css?v=43"></head>
+<body class="version-page task-page"><nav><a href="../" class="home-link"><span>← SymRet</span><span class="brand-logo nav-brand-logo"><img src="../assets/logo.webp" alt="" width="1254" height="1254" decoding="async" loading="lazy"></span></a></nav><main>
+<section aria-labelledby="task-title"><h2 id="task-title">Task Statement</h2><p class="task-intro">Evaluate four abilities: base propagation and recency, correction of downstream conclusions, correction of upstream premises, and counterfactual rule propagation. RHP (Retraction + History-based Propagation) may use <a href="../rules/#rule-4">Recency, Majority, Alternative, or Weight Recency</a> aggregation. v1 uses Recency restoration without RHP.</p>
+
+</section>
+<div class="task-browser shared-task-browser">
+<div class="task-navigation"><div id="task-wheel" class="task-wheel"></div><div class="task-tabs" role="tablist" aria-label="Evaluation task" aria-orientation="vertical">
+<button type="button" role="tab" id="task-tab-1" aria-controls="task-panel" aria-selected="true"><span>T1.</span> Propagation</button>
+<button type="button" role="tab" id="task-tab-2" aria-controls="task-panel" aria-selected="false" tabindex="-1"><span>T2.</span> Conclusion Retraction</button>
+<button type="button" role="tab" id="task-tab-3" aria-controls="task-panel" aria-selected="false" tabindex="-1"><span>T3.</span> Premise Retraction</button>
+<button type="button" role="tab" id="task-tab-4" aria-controls="task-panel" aria-selected="false" tabindex="-1"><span>T4.</span> CF Rule Propagation</button>
+</div></div><div id="task-panel" class="task-content" role="tabpanel" aria-labelledby="task-tab-1" tabindex="0">
+<div class="task-view-tabs" role="tablist" aria-label="Task Statement view">
+<button type="button" role="tab" id="view-definition" aria-controls="task-definition" aria-selected="true">Task Definition</button>
+<button type="button" role="tab" id="view-chat" aria-controls="chat-format" aria-selected="false" tabindex="-1">Chat Format</button>
+<button type="button" role="tab" id="view-explore" aria-controls="label-explore" aria-selected="false" tabindex="-1">Label Explore</button>
+</div>
+
+<section id="task-definition" class="task-view definition-panel" role="tabpanel" aria-labelledby="view-definition" tabindex="0">
+<dl class="definition-list">
+<div><dt>Task</dt><dd><h3 id="definition-task-title">T1. Propagation</h3><p id="definition-task-text">Determine the query node’s resolved label after propagation from the base beliefs, following rule order and recency.</p></dd></div>
+<div><dt>Input</dt><dd><div class="definition-inputs"><a href="../rules/">Rule Statement</a><span>Signed rule graph</span><span>Initial base beliefs</span><span>Query node</span></div><p id="definition-input-context">Operation: initial propagation. No counterfactual or cut is applied.</p></dd></div>
+<div><dt>Output</dt><dd><p id="definition-output-text">One resolved label for the query node.</p><div class="definition-labels"><span><b>U</b> Unknown</span><span><b>T</b> True</span><span><b>F</b> False</span></div><code class="definition-answer">{"label": "T"}</code></dd></div>
+</dl>
+</section>
+<section id="chat-format" class="task-view evaluation-walkthrough" role="tabpanel" aria-labelledby="view-chat" tabindex="0" hidden>
+<div id="t2-variants" class="retraction-stages" role="group" aria-label="Conclusion retraction cases" hidden><button type="button" data-recompute="none" aria-pressed="true">No remaining support</button><button type="button" data-recompute="false" aria-pressed="false">Conclusion Recency</button><button type="button" data-recompute="true" aria-pressed="false">RHP · Forward</button></div>
+<div class="agent-conversation" aria-label="Example interaction between user and reasoning agent">
+<div class="agent-message system-message"><div class="message-role"><span class="role-symbol" aria-hidden="true">S</span><strong>System</strong><span>Instruction + setting</span></div><div class="message-content"><p>The system instruction includes the <a href="../rules/" class="chat-rule-link">Rule Statement</a>. Resolve beliefs using the newest valid support. Return only the query node’s label as JSON.</p><div class="agent-setting"><span>Setting</span><code>Base: A = T<br>r1: A = T → B = F<br>Operation: initial propagation</code></div></div></div>
+<div class="agent-message user-message"><div class="message-role"><strong>User</strong><svg class="chat-role-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="6" r="3"/><path d="M4 17v-2a6 6 0 0 1 12 0v2"/></svg></div><div class="message-content"><p>After propagation, what is the label of <code>B</code>?</p></div></div>
+<div class="agent-message assistant-message"><div class="message-role"><strong>Agent</strong><svg class="chat-role-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2v3M7 2h6"/><rect x="3" y="5" width="14" height="12" rx="4"/><path d="M7 9v2M13 9v2M7 14h6"/></svg></div><div class="message-content"><code class="agent-json">{"label": "F"}</code></div></div>
+</div></section>
+<section id="label-explore" class="task-view" role="tabpanel" aria-labelledby="view-explore" tabindex="0" hidden><div id="task-visual" class="task-visual" aria-label="Evaluation categories"></div><div id="task-details" hidden><div class="question-label">Ask the model</div><blockquote id="task-question">What is the query node’s resolved label after propagation: U, T or F?</blockquote><div class="endpoint-pair"><div><span>Input state</span><strong id="task-before">Base beliefs</strong></div><span aria-hidden="true">→</span><div><span>Predict label at</span><strong id="task-after">Initial inference</strong></div></div><p id="task-detail">Infer from the base facts and return the query node’s resolved U/T/F label.</p><div id="task-strata" class="task-strata"></div><div id="task-extension" class="task-extension" hidden></div><code id="task-step">query_step: 1_base_infer</code></div></section>
+</div></div>
+</main><footer><a href="../" class="home-link"><span>← SymRet</span><span class="brand-logo nav-brand-logo"><img src="../assets/logo.webp" alt="" width="1254" height="1254" decoding="async" loading="lazy"></span></a> · <a href="../rules/">Rule Statement</a> · <a href="../v1/">v1</a></footer><script src="view-tabs.js?v=1"></script><script src="task-graph.js?v=43"></script><script src="tasks.js?v=33"></script><script src="../home-navigation.js?v=1"></script></body></html>

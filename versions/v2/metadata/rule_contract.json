@@ -1,0 +1,32 @@
+{
+  "id": "symrev_rule_statement_v1_additive_cf_v1",
+  "rules": {
+    "A-1": "dependency_order_then_numeric_rule_order",
+    "A-2": "latest_valid_history_record",
+    "A-3": "truth_value_change_can_trigger_new_rules",
+    "R-1": "invalidate_support_then_restore_latest_valid",
+    "R-2": "downstream_support_maintenance_without_new_records",
+    "R-3": "frozen_initial_path_cumulative_signed_cuts",
+    "C-1": "append_external_CF_without_discarding_history",
+    "C-2": "CF_seed_only_then_resolved_truth_changes"
+  },
+  "assumptions": {
+    "no_forward_recompute": true,
+    "no_backward_recompute": true
+  },
+  "phase_order": [
+    "inference",
+    "target_assignment",
+    "forward_retraction",
+    "backward_retraction",
+    "recomputation"
+  ],
+  "cut_depths": [
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "cf_timing": "CF appended before retractions; protected throughout; no duplicate assignment at final propagation",
+  "rule_order": "Process destination nodes in dependency order; applicable incoming rules in numeric r-ID order."
+}

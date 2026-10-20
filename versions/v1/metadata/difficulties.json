@@ -1,0 +1,13 @@
+{
+  "fixed": {
+    "width": [
+      5,
+      5
+    ],
+    "depth": [
+      6,
+      6
+    ],
+    "topology": "parallel primary lanes with adjacent-layer alternative support in multi mode"
+  }
+}
