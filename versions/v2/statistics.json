@@ -1,6 +1,0 @@
-{
-  "version": "v2",
-  "status": "development",
-  "released_graphs": 0,
-  "note": "Candidate statistics are generated under runs/v2/<run>/data/statistics.json; no release statistics yet."
-}

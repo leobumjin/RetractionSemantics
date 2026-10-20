@@ -19,7 +19,7 @@ class VersionRoutingTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
         cls.base = Path(cls.temp.name)
-        for version in ('v1', 'v2'):
+        for version in ('v1',):
             # Generation, like auditing, runs in a fresh interpreter per version.
             code = """
 import json,runpy,sys
@@ -37,11 +37,11 @@ runner['generate']({'seed':42,'graphs_per_cell':{'test':1}},
     def tearDownClass(cls):
         cls.temp.cleanup()
 
-    def test_both_versions_in_one_process(self):
-        for version in ('v2', 'v1', 'v2'):
+    def test_repeated_v1_audits(self):
+        for version in ('v1', 'v1'):
             report = evaluator.evaluate(self.base/version)
             self.assertEqual(report['version'], version)
-            self.assertEqual(report['graphs'], 1 if version=='v1' else 6)
+            self.assertEqual(report['graphs'], 1)
             self.assertTrue(report['valid'])
         cases = [json.loads(line) for line in (self.base/'v1/test.cases.jsonl').read_text().splitlines()]
         self.assertTrue(all((c['width'], c['depth'], c['difficulty']) == (5, 6, 'fixed') for c in cases))
@@ -65,7 +65,7 @@ runner['generate']({'seed':42,'graphs_per_cell':{'test':1}},
             manifest = json.loads(path.read_text())
             manifest['version'] = 'v2'
             path.write_text(json.dumps(manifest))
-            with self.assertRaisesRegex(ValueError, 'Unsupported schema/semantics'):
+            with self.assertRaisesRegex(ValueError, 'Unsupported dataset version'):
                 evaluator.evaluate(data)
 
 

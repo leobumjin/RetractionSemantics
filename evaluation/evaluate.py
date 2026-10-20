@@ -14,8 +14,7 @@ def evaluate(data):
     registry = json.loads((ROOT / 'versions/registry.json').read_text())
     if version not in registry['versions']:
         raise ValueError('Unsupported dataset version')
-    # Separate interpreters prevent cached `dataset`/`oracle` modules from mixing
-    # v1 and v2 when both are audited in one export or release process.
+    # Isolate oracle imports from the calling audit or release process.
     script = ROOT / 'versions' / version / 'generation/evaluate.py'
     result = subprocess.run([sys.executable, str(script), '--data', str(data)],
                             capture_output=True, text=True)

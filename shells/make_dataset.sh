@@ -7,7 +7,7 @@ if [[ "${1:-}" == "--version" ]]; then
   shift 2
 fi
 case "$VERSION" in
-  v1|v2) ;;
+  v1) ;;
   *) echo "Unsupported version: $VERSION" >&2; exit 2 ;;
 esac
 exec "${PYTHON:-python}" "$ROOT/versions/$VERSION/generation/run.py" "$@"

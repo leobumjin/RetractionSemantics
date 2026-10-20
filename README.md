@@ -8,7 +8,7 @@ Python 3.11+ 표준 라이브러리만 사용하며 GPU나 teacher API는 필요
 | --- | --- | --- | --- |
 | v1 | 고정 크기: width 5 × depth 6 (30 nodes) | 1–2 per node | 50 graphs · 3,252 queries |
 
-v1은 train 30 / validation 10 / test 10이며 그래프는 split 간 분리된다. 각 추론 노드의 초기 유효 support를 독립적으로 1개 또는 2개로 추출한다. v2는 현재 사이트와 활성 버전 목록에서 제외했고 기존 코드와 runs는 보존했다.
+v1은 train 30 / validation 10 / test 10이며 그래프는 split 간 분리된다. 각 추론 노드의 초기 유효 support를 독립적으로 1개 또는 2개로 추출한다. v2는 저장소에서 제외했다. 기존 소스는 Git에서 제외되는 로컬 `runs/archive/`에 보관한다.
 
 ## 규칙과 실행
 

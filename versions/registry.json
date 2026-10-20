@@ -10,15 +10,6 @@
       "schema": "versions/v1/SCHEMA.md",
       "label_source": "symbolic_oracle",
       "rhp_enabled": false
-    },
-    "v2": {
-      "status": "archived",
-      "data": "data/v2",
-      "pipeline": "versions/v2/generation",
-      "manifest": "versions/v2/manifest.json",
-      "metadata": "versions/v2/metadata",
-      "schema": "versions/v2/SCHEMA.md",
-      "label_source": "symbolic_oracle"
     }
   },
   "active_versions": [

@@ -64,7 +64,7 @@ def freeze(version, run, root=ROOT):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('command',choices=['verify','freeze'])
-    parser.add_argument('version',choices=['v1','v2'])
+    parser.add_argument('version',choices=['v1'])
     parser.add_argument('--run')
     args=parser.parse_args()
     try:

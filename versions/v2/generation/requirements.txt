@@ -1,1 +1,0 @@
-# Python 3.11+; generation, replay and evaluation use the standard library only.

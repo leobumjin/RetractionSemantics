@@ -34,3 +34,8 @@ test-results/
 *~
 .DS_Store
 Thumbs.db
+
+# Retired version: keep any local restoration out of Git.
+/versions/v2/
+/docs/v2/
+/docs/assets/v2-*

@@ -64,7 +64,7 @@ def main():
     args=parser.parse_args()
     if args.preview_per_split < 1: parser.error('--preview-per-split must be positive')
     version=json.loads((args.data/'manifest.json').read_text())['version']
-    if version not in ('v1','v2'):parser.error('Unsupported version')
+    if version != 'v1':parser.error('Unsupported version')
     output=args.output or ROOT/f'docs/assets/{version}-graphs'
     print(json.dumps(export(args.data,output,None if args.all_graphs else args.preview_per_split),indent=2))
 
