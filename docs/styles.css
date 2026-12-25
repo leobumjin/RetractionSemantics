@@ -424,62 +424,6 @@ header>a{display:inline-block;border:1px solid #ad304d;border-radius:4px;padding
 .home-hero::before{display:none}
 .home-hero h1{margin:0;letter-spacing:0;font-weight:400}
 .home-brand{display:block;color:#842f49;font:400 clamp(64px,9vw,92px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-4px}
-.home-brand-subtitle{display:block;margin-top:14px;color:#594a50;font:400 clamp(21px,3vw,27px)/1.3 Georgia,"Times New Roman",serif;letter-spacing:.035em}
-.home-hero .lead{max-width:650px;margin:23px auto 25px;font-size:17px;line-height:1.8;color:#756b6c}
-.home-hero-links{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
-.home-hero-links>a{display:inline-flex;align-items:center;gap:25px;border:1px solid #cdb8bf;border-radius:6px;padding:10px 18px;color:#843e54;background:#faf8f3;text-decoration:none;font:600 13px/1.5 Arial,sans-serif}
-.home-hero-links>a:first-child{background:#843e54;border-color:#843e54;color:#fff}
-.home-hero-links>a:hover{border-color:#843e54;box-shadow:0 2px 8px #843e5410}
-.home-hero-links>a:focus-visible{outline:2px solid #a58090;outline-offset:4px}
-.home-hero-links>a>span{font-size:16px;font-weight:400}
-@media(max-width:600px){.home-hero{padding:30px 0}.home-brand{letter-spacing:-2.5px}.home-hero .lead{font-size:15px;margin:18px auto 22px}.home-hero-links>a{gap:16px;padding:10px 14px}}
-
-.home-paper{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:26px;
-  border-top:1px solid #ded7d6;
-  padding:26px 0 28px;
-}
-.paper-venue{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  padding:8px 26px 8px 0;
-  border-right:1px solid #d5cdcb;
-  color:#35414d;
-  font:400 23px/1 Georgia,"Times New Roman",serif;
-}
-.home-paper h2{
-  margin:0;
-  font:400 clamp(19px,2.2vw,23px)/1.3 Georgia,"Times New Roman",serif;
-  text-wrap:balance;
-  color:#49373e;
-}
-.home-paper a{color:inherit;text-decoration:none}
-.home-paper a:hover{text-decoration:underline}
-.home-paper a:focus-visible{outline:2px solid #843e54;outline-offset:4px}
-.paper-links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px 22px;
-  margin-top:8px;
-  color:#843e54;
-  font:600 13px/1.6 Arial,sans-serif;
-}
-.paper-links span{margin-left:3px;font-weight:400}
-@media(max-width:760px){
-  .home-paper{flex-direction:column;text-align:center;gap:12px;padding:22px 0 24px}
-  .paper-venue{padding:0;border:0;font-size:20px}
-  .paper-venue img{width:90px;height:auto}
-  .paper-links{justify-content:center;margin-top:10px}
-}
-@media(max-width:420px){
-  .home-hero-links{gap:8px}
-  .home-hero-links>a{gap:8px;padding:9px 8px}
-}
-
 /* One continuous, segmented playback timeline. */
 .process>.process-steps{gap:0;margin:16px 0 0;border:1px solid #d8d6cf;border-radius:7px;overflow:hidden;isolation:isolate}
 .process .process-steps button,.process .process-steps button[aria-current="step"]{position:relative;min-width:0;min-height:49px;display:flex;flex-direction:row;align-items:center;gap:9px;padding:11px 14px;border:0;border-right:1px solid #fff9;border-radius:0;background:#f5f3ed;color:#65595c;font:500 12px/1.45 Arial,sans-serif;overflow:hidden;transition:none}
@@ -527,7 +471,6 @@ header>a{display:inline-block;border:1px solid #ad304d;border-radius:4px;padding
 @media(prefers-reduced-motion:reduce){#revision-graph .belief-node{transition:none}}
 
 #revision-graph .single-value.retracted-value{fill:#8a9d89}
-#revision-graph .added-cf-value{font:600 27px Arial,sans-serif;fill:#ed2024}
 
 .home-brand-row{display:flex;align-items:center;justify-content:center;gap:22px}
 .brand-logo{position:relative;display:inline-block;overflow:hidden;flex:none;vertical-align:middle}
@@ -554,11 +497,6 @@ nav>.home-link{font-size:24px;line-height:1.2;gap:10px}@media(max-width:600px){n
 .demo-playback #play-process:hover{border-color:#843e54}
 @media(max-width:600px){.dataset-statistics h2{font-size:25px}}
 
-.demo-playback #play-process{position:relative;top:14px}
-
-.process>.demo-playback{position:relative;height:18px;margin:0}
-.demo-playback #play-process{position:absolute;top:28px;left:0;z-index:1}
-
 /* Stronger contrast for the homepage graph. */
 .process{background:#fff;border-color:#c8c0c3;border-top-color:#843e54}
 #revision-graph .belief-node .node-circle{fill:#fff;stroke:#a7a39e;stroke-width:1.4}
@@ -574,12 +512,6 @@ nav>.home-link{font-size:24px;line-height:1.2;gap:10px}@media(max-width:600px){n
 #revision-graph .operation-region.forward.is-resolved .region-label{fill:#925019}
 #revision-graph .operation-region.backward.is-resolved .region-label{fill:#806216}
 #revision-graph .operation-region.recompute.is-resolved .region-label{fill:#762c47}
-
-@media(max-width:600px){
-  .hero-lead-break{display:none}
-  .home-hero .lead{text-wrap:balance}
-  .demo-playback #play-process{top:0}
-}
 
 /* v1 uses the same typography and burgundy accents as the statements. */
 .dataset-version-page{font-family:Arial,sans-serif;color:#493f43}

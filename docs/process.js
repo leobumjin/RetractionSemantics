@@ -8,28 +8,22 @@
     ['A','C','T → T'], ['C','D','T → T'], ['D','E','T → T'],
     ['E','F','T → T'], ['D','G','F → F'], ['G','H','F → F']
   ];
-  const stages = [
-    {
-      name:'Inference from Base', title:'Infer from A = T',
-      text:'A supports C, then D. D = T activates the upper path through E and F.',
-      values:'TTTTTUU', active:[0,1,2,3],
-      reasons:['Base','A = T','C = T','D = T','E = T','—','—']
-    },
-    {
-      name:'Intermediate Retraction', title:'Retract D’s previous true belief',
-      text:'Cross out D’s true belief and mark both its incoming and outgoing true-support links as cut. The old consequences remain visible until retraction.',
-      values:'TTTTTUU', active:[], cut:[1,2], edited:true, retractD:true,
-      reasons:['Base','A = T','Retracted','D = T · stale','E = T · stale','—','—']
-    },
-    {
-      name:'Revision Results', title:'Retract old support. Compute the new path.',
-      text:'Backward: C loses its support and becomes unknown (U). Forward: E and F lose their support and become unknown (U). Recompute: D = F activates G, then H.',
-      values:'TUFUUFF', active:[4,5], cut:[0,1,2], retract:[3], edited:true, resolved:true,
-      reasons:['Base','No valid support','External edit','No valid support','No valid support','D = F','G = F']
-    }
-  ];
+  const stages = ['Initial beliefs', 'Retract D', 'Set D false'];
+  const initial = 'A supports C, which supports D. Because D is true, E and F are true. G and H are still unknown.';
+  const descriptions = {
+    edit: [
+      initial,
+      'E and F depended on D. Both become unknown, and C loses its own support.',
+      'The new assumption makes G and H false. E and F remain unknown, as does C.'
+    ],
+    cached_rebuild: [
+      initial,
+      'A stays true, so propagation stops there. E and F keep their stored values. C becomes unknown.',
+      'The new assumption makes G and H false. E and F stay true. C remains unknown.'
+    ]
+  };
   // Frames within each timeline segment follow the actual direction of support.
-  const stageFrames=[
+  const editFrames=[
     [
       {values:'TUUUUUU',active:[],frontier:0,regions:[]},
       {values:'TTUUUUU',active:[0],frontier:1,regions:[]},
@@ -51,7 +45,24 @@
       {values:'TUFUUFF',active:[4,5],cut:[0,1,2],retract:[3],frontier:6,edited:true,regions:['forward','backward','recompute']}
     ]
   ];
+  // The cached Rebuild frontier does not reach E or F in this example.
+  const rebuildFrames=[
+    editFrames[0],
+    [
+      editFrames[1][0],
+      {values:'TTUTTUU',active:[0],frontier:0,regions:['forward']},
+      {values:'TUUTTUU',active:[],cut:[0,1],frontier:1,regions:['forward','backward']}
+    ],
+    editFrames[2].map(frame=>({
+      ...frame, values:frame.values.slice(0,3)+'TT'+frame.values.slice(5), cut:[0,1], retract:[]
+    }))
+  ];
+  const procedures={edit:editFrames, cached_rebuild:rebuildFrames};
+  const choices=document.querySelectorAll('input[name="procedure"]');
+  let method=document.querySelector('input[name="procedure"]:checked').value;
+  const explanation=document.getElementById('stage-explanation');
   const svg=document.getElementById('revision-graph'), ns='http://www.w3.org/2000/svg';
+  document.querySelector('.process').hidden=false;
   function element(tag,attributes,parent,text) {
     const item=document.createElementNS(ns,tag);
     Object.entries(attributes).forEach(([key,value])=>item.setAttribute(key,value));
@@ -90,7 +101,7 @@
       element('tspan',{x:titleX,dy:0},label,region.kind==='backward'?'Backward':'Forward');
       element('tspan',{x:titleX,dy:22},label,'Retraction');
     }else label.textContent=region.name;
-    return group;
+    return {group,label};
   });
   const forkX=594,forkY=240;
   element('path',{d:`M 574 ${forkY} H ${forkX}`,class:'graph-edge fork-stem'},svg);
@@ -127,28 +138,31 @@
     const value=element('text',{x:0,y:17,'text-anchor':'middle',class:'single-value'},group);
     const reason=element('text',{x:0,y:41,'text-anchor':'middle',class:'single-reason'},group);
     const slash=name==='D'?element('path',{d:'M -14 23 L 14 -9',class:'value-slash',visibility:'hidden'},group):null;
-    const assignment=name==='D'?element('text',{x:29,y:-2,'text-anchor':'middle',class:'added-cf-value',visibility:'hidden'},group,'F'):null;
-    return {group,value,reason,slash,assignment};
+    return {group,value,reason,slash};
   });
-  const editLabel=element('text',{x:510,y:190,'text-anchor':'middle',class:'edit-transition'},svg,'T → F');
-  let current=0,timer=null,playback='once',stageElapsed=0,frameStarted=0;
+  const editLabel=element('text',{x:510,y:190,'text-anchor':'middle',class:'edit-transition'},svg,'U → F');
+  let current=0,timer=null,playback='stopped',stageElapsed=0,frameStarted=0;
   const stageDurations=[4500,5400,3600];
   let drawnFrame=null;
   const play=document.getElementById('play-process');
-  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  choices.forEach(input=>input.addEventListener('change',()=>{
+    method=input.value;
+    stop();
+    render(current);
+  }));
   const buttons=stages.map((stage,index)=>{
     const button=document.createElement('button'); button.type='button';
     const number=document.createElement('span');number.className='step-index';number.textContent=String(index+1).padStart(2,'0');
-    const label=document.createElement('span');label.className='step-label';label.textContent=stage.name;
+    const label=document.createElement('span');label.className='step-label';label.textContent=stage;
     button.appendChild(number);button.appendChild(label);
     button.addEventListener('click',()=>{stop();render(index);});
     document.querySelector('.process-steps').appendChild(button);return button;
   });
   function updatePlay(){
     const active=playback!=='stopped';
-    play.textContent=playback==='loop'?'↻ Looping':active?'Ⅱ Playing':'▶ Play';
+    play.textContent=active?'■ Stop':'▶ Play';
     play.setAttribute('aria-pressed',String(active));
-    play.setAttribute('aria-label',active?'Stop playback':'Play in a loop');
+    play.setAttribute('aria-label',active?'Stop playback':'Play all three stages');
   }
   function stop(){
     cancelAnimationFrame(timer);timer=null;playback='stopped';updatePlay();
@@ -171,7 +185,7 @@
       paintProgress(fraction);
       drawFrame(fraction);
       if(fraction===1){
-        if(playback==='once'&&current===stages.length-1){stop();return;}
+        if(current===stages.length-1){stop();return;}
         render((current+1)%stages.length);start();return;
       }
       timer=requestAnimationFrame(tick);
@@ -180,25 +194,43 @@
   }
   play.addEventListener('click',()=>{
     if(playback!=='stopped'){stop();return;}
-    playback='loop';render(0);updatePlay();start();
+    playback='playing';render(0);updatePlay();start();
   });
   function render(index){
-    current=index;stageElapsed=0;const stage=stages[index];
+    current=index;
+    stageElapsed=0;
     paintProgress(playback==='stopped'?1:0);
     buttons.forEach((button,i)=>{if(i===index)button.setAttribute('aria-current','step');else button.removeAttribute('aria-current');});
     drawnFrame=null;
     drawFrame(playback==='stopped'?1:0);
   }
   function drawFrame(fraction){
-    const frames=stageFrames[current];
+    const frames=procedures[method][current];
+    const cached=method==='cached_rebuild'&&current>0;
     const frameIndex=Math.max(0,Math.min(frames.length-1,Math.floor(fraction*frames.length)));
     const frameKey=`${current}-${frameIndex}`;
     if(drawnFrame===frameKey)return;
     drawnFrame=frameKey;
     const frame=frames[frameIndex];
+    const before=procedures[method][0].at(-1).values;
+    const changed=nodes.filter(([name],i)=>name!=='D'&&before[i]!==frame.values[i]);
+    const count=changed.length+' of '+(nodes.length-1)+' other beliefs changed.';
+    if(current===0){
+      explanation.textContent=descriptions[method][current];
+    }else{
+      const label=document.createElement('strong');
+      label.textContent=count;
+      explanation.replaceChildren(label);
+      if(frameIndex===frames.length-1) explanation.append(' '+descriptions[method][current]);
+    }
     svg.dataset.stage=String(current+1);svg.dataset.frame=String(frameIndex);
     svg.style.setProperty('--frontier-color',current===0?'#507459':current===1?(frame.regions.includes('backward')?'#b28b30':'#bf7d35'):'#843e54');
-    regions.forEach(group=>{
+    regions.forEach(({group,label})=>{
+      if(group.dataset.operation==='forward'){
+        group.classList.toggle('cached',cached);
+        label.children[0].textContent=cached?'Stored':'Forward';
+        label.children[1].textContent=cached?'values':'Retraction';
+      }
       const visible=frame.regions.includes(group.dataset.operation);
       group.classList.toggle('is-resolved',visible);
       group.setAttribute('visibility',visible?'visible':'hidden');
@@ -207,35 +239,39 @@
     edgeElements.forEach(({line,caption,block},i)=>{
       const kind=frame.cut?.includes(i)?'cut':frame.retract?.includes(i)?'retract':frame.active.includes(i)?'active':'normal';
       const edgeOperation=i<2?'backward':i<4?'forward':'recompute';
-      const operation=frame.regions.includes(edgeOperation)?edgeOperation:null;
+      const operation=frame.regions.includes(edgeOperation)&&!(cached&&edgeOperation==='forward')?edgeOperation:null;
       line.setAttribute('class',`graph-edge ${kind}${operation?` operation-${operation}`:''}`);
       line.setAttribute('marker-end',`url(#arrow-${operation?`operation-${operation}`:kind})`);
       caption.setAttribute('class',`edge-label ${kind}${operation?` operation-${operation}`:''}`);
       if(block)block.setAttribute('visibility',kind==='cut'||kind==='retract'?'visible':'hidden');
     });
     const supports=['Base','A = T','C = T','D = T','E = T','D = F','G = F'];
-    nodeElements.forEach(({group,value,reason,slash,assignment},i)=>{
+    nodeElements.forEach(({group,value,reason,slash},i)=>{
       const state=frame.values[i];
       const pending=current===0&&state==='U';
       const frontier=i===frame.frontier;
       group.setAttribute('class',`belief-node node-${{T:'true',F:'false',U:'unknown'}[state]}${frame.edited&&i===2?' node-edited':''}${pending?' is-pending':''}${frontier?' node-frontier':''}`);
-      const explanation=state==='U'?(current>0&&i>0&&i<5?'No valid support':'—'):frame.edited&&i===2?'External CF':current===1&&i===2&&frame.retractD?'Retracted':supports[i];
-      const retainedRetraction=i===2&&current>=1;
+      const support=state==='U'?(current>0&&i>0&&i<5?'No valid support':'—')
+        :frame.edited&&i===2?'Assumed'
+        :frame.retractD&&i===2?'Retracted'
+        :cached&&(i===3||i===4)?'Stored value':supports[i];
+      const retainedRetraction=i===2&&!!frame.retractD;
       value.textContent=retainedRetraction?'T':state;
       value.classList.toggle('retracted-value',retainedRetraction);
       value.setAttribute('x',retainedRetraction?-8:0);value.setAttribute('y',retainedRetraction?22:17);
-      reason.textContent=explanation;
+      reason.textContent=support;
       if(slash){
         slash.setAttribute('visibility',retainedRetraction?'visible':'hidden');
         slash.setAttribute('d',retainedRetraction?'M -23 29 L 7 -7':'M -14 23 L 14 -9');
       }
-      if(assignment)assignment.setAttribute('visibility',current===2?'visible':'hidden');
-      group.setAttribute('role','img');group.setAttribute('aria-label',`${nodes[i][0]}: ${state}. ${explanation}`);
+      group.setAttribute('role','img');group.setAttribute('aria-label',`${nodes[i][0]}: ${state}. ${support}`);
     });
-    document.getElementById('graph-description').textContent=current===0?'Infer sequentially from A through C, D, E and F.':current===1?'Retract D, then remove forward support at E and F before cutting backward support at C.':'Assign D = F, then recompute G = F and H = F in order.';
+    document.getElementById('graph-description').textContent=nodes.map(([name],i)=>
+      name+' is '+{T:'true',F:'false',U:'unknown'}[frame.values[i]]
+    ).join(', ')+'.';
   }
   document.addEventListener('visibilitychange',start);
-  motion.addEventListener('change',()=>{if(motion.matches&&playback==='once'){stop();render(stages.length-1);}});
-  if(motion.matches){stop();render(stages.length-1);}
-  else{render(0);updatePlay();start();}
+  // Show the retraction itself until the reader requests playback.
+  render(1);
+  updatePlay();
 })();

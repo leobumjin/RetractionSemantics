@@ -2,17 +2,17 @@
   SymRet <img src="docs/assets/logo.webp" alt="SymRet logo" width="64" height="64" align="absmiddle">
 </h1>
 
-<h3 align="center">Symbolic Retraction</h3>
+<h3 align="center">How much can one retraction change?</h3>
 
 <p align="center">
-  A dataset for rule propagation, belief retraction,<br>
-  and counterfactual rule propagation on symbolic graphs.
+  Two reasoning systems can agree on every belief.<br>
+  Withdraw the same piece of evidence from both, and they can reach opposite conclusions.
 </p>
 
 <p align="center">
-  <a href="https://leobumjin.github.io/SymRet-Dataset/">Project Page</a> ·
-  <a href="https://leobumjin.github.io/SymRet-Dataset/rules/">Rule Statement</a> ·
-  <a href="https://leobumjin.github.io/SymRet-Dataset/tasks/">Task Statement</a>
+  <a href="https://leobumjin.github.io/SymRet-Dataset/">Project page</a> ·
+  <a href="https://leobumjin.github.io/SymRet-Dataset/#procedures">Compare Edit and Rebuild</a> ·
+  <a href="https://leobumjin.github.io/SymRet-Dataset/#results">Model results</a>
 </p>
 
 <hr>
@@ -28,6 +28,24 @@
   <a href="experiments/iclr2027/README.md">Reproduction guide</a> ·
   <a href="experiments/iclr2027/inputs/README.md">Paper data</a>
 </p>
+
+## What changes when support is withdrawn?
+
+SymRet (Symbolic Retraction) studies which beliefs should change when a
+conclusion loses its support. An earlier justification can become decisive
+again. In the [day pass example](https://leobumjin.github.io/SymRet-Dataset/#history),
+reversing the order of two earlier instructions changes the answer only
+after the pass is withdrawn.
+
+We compare two procedures on the same reasoning state. **Edit** follows
+the dependencies affected by the withdrawal. **Rebuild** restarts from
+the base facts and retains stored values at nodes it never revisits.
+The two procedures can prescribe different answers, so we score each
+against its own symbolic reference.
+
+Across the four models, forward retraction under Edit yielded **36–85%**
+accuracy on true or false beliefs that should stay fixed and **2–8%**
+on beliefs that should change. See the [reported results](experiments/iclr2027/reference/main.csv).
 
 ## Paper reproduction
 
@@ -50,11 +68,8 @@ python3 experiments/iclr2027/run.py verify --full
 
 ## SymRet v1 overview
 
-How should a reasoning system revise its conclusions when a belief is withdrawn?
-SymRet studies this question using symbolic graphs with explicit rules and
-support histories. It separates initial inference, downstream conclusion
-retraction, upstream premise retraction, and propagation from a counterfactual
-assignment.
+The development dataset illustrates four operations on symbolic graphs with
+explicit [rules](https://leobumjin.github.io/SymRet-Dataset/rules/) and support histories.
 
 **Rules + Base beliefs + Query → Resolved belief**
 

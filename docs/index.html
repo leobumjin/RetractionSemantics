@@ -3,54 +3,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore symbolic belief retraction in SymRet and reproduce the experiments in Belief Maintenance under Retraction in Large Language Models.">
+  <meta name="description" content="How much can one retraction change? Explore how the order of evidence and the rules for withdrawing it shape which beliefs survive, and how well language models predict the changes.">
   <title>SymRet · Symbolic Retraction</title>
-  <link rel="stylesheet" href="styles.css?v=19">
+  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="home.css?v=1">
 </head>
-<body><main>
-<header class="home-hero">
-  <h1>
-    <span class="home-brand-row">
+<body>
+<main>
+  <header class="home-hero">
+    <h1 class="home-brand-row">
       <span class="home-brand">SymRet</span>
       <span class="brand-logo hero-brand-logo"><img src="assets/logo.webp" alt="" width="1254" height="1254" decoding="async"></span>
-    </span>
-    <span class="home-brand-subtitle">Symbolic Retraction</span>
-  </h1>
-  <p class="lead">A dataset for rule propagation, belief retraction,<br class="hero-lead-break"> and counterfactual rule propagation on symbolic graphs.</p>
-  <div class="home-hero-links">
-    <a href="rules/">Rule Statement <span aria-hidden="true">↗</span></a>
-    <a href="tasks/">Task Statement <span aria-hidden="true">↗</span></a>
-  </div>
-</header>
+    </h1>
+    <p class="research-question">How much can one retraction change?</p>
+    <p class="lead">Two reasoning systems can agree on every belief. Withdraw the same piece of evidence from both, and they can reach opposite conclusions.</p>
+  </header>
 
-<section class="home-paper" aria-labelledby="paper-title">
-  <div class="paper-venue">
-    <img src="assets/iclr-logo.svg" alt="ICLR" width="107" height="32"> 2027
-  </div>
-  <div>
-    <h2 id="paper-title"><a href="https://openreview.net/forum?id=o1Y4xIlOo3">Belief Maintenance under Retraction in Large Language Models</a></h2>
-    <div class="paper-links">
-      <a href="https://openreview.net/forum?id=o1Y4xIlOo3">OpenReview <span aria-hidden="true">↗</span></a>
-      <a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027">Code &amp; data <span aria-hidden="true">↗</span></a>
+  <section class="home-paper" aria-labelledby="paper-title">
+    <div class="paper-venue">
+      <img src="assets/iclr-logo.svg" alt="ICLR" width="107" height="32"> 2027
     </div>
-  </div>
-</section>
+    <div>
+      <h2 id="paper-title"><a href="https://openreview.net/forum?id=o1Y4xIlOo3">Belief Maintenance under Retraction in Large Language Models</a></h2>
+      <div class="paper-links">
+        <a href="https://openreview.net/forum?id=o1Y4xIlOo3">OpenReview <span aria-hidden="true">↗</span></a>
+        <a href="#results">Results <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027">Code &amp; data <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 
-<section class="process" aria-label="Belief revision demo">
-<div class="demo-playback"><button id="play-process" type="button" aria-pressed="true" aria-label="Stop playback">Ⅱ Playing</button></div>
-<div class="graph-scroll"><svg id="revision-graph" viewBox="0 0 1040 458" role="img" aria-labelledby="graph-title graph-description"><title id="graph-title">Symbolic revision process</title><desc id="graph-description">A → C → D splits into two paths: the upper D → E → F path is blocked and retracted; the lower D → G → H path is recomputed from D’s new false value.</desc></svg></div>
-<div class="process-steps" role="group" aria-label="Graph stages"></div>
+  <section class="story history-example" id="history" aria-labelledby="history-title">
+    <div class="story-intro">
+      <h2 id="history-title">Why does history matter?</h2>
+      <p>Can Mina enter the lab? The lab follows the most recent valid instruction. A day pass lets her in under either history. Only the order of the earlier instructions differs.</p>
+    </div>
+    <div class="history-figure">
+      <fieldset class="choice">
+        <legend>Day pass</legend>
+        <label><input type="radio" name="pass" value="valid">Valid</label>
+        <label><input type="radio" name="pass" value="withdrawn" checked>Withdrawn</label>
+      </fieldset>
+      <table class="histories">
+        <thead>
+          <tr><th scope="col">History</th><th scope="col" colspan="3">Earlier <span aria-hidden="true">⟶</span> Later</th><th scope="col">Access</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">A</th>
+            <td><span>Approval</span></td>
+            <td><span>Restriction</span></td>
+            <td><span>Day pass</span></td>
+            <td><strong class="with-pass">Allowed</strong><strong class="no-pass denied">Denied</strong></td>
+          </tr>
+          <tr>
+            <th scope="row">B</th>
+            <td><span>Restriction</span></td>
+            <td><span>Approval</span></td>
+            <td><span>Day pass</span></td>
+            <td><strong>Allowed</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="history-explanation" aria-live="polite">
+        <span class="with-pass">The day pass came last in both histories, so both allow entry. Withdraw the pass to see which earlier instruction takes effect.</span>
+        <span class="no-pass">Once the pass is withdrawn, the restriction is the latest instruction in A, so Mina cannot enter. In B, the approval came later, so she can still enter.</span>
+      </p>
+    </div>
+  </section>
 
+  <section class="story" id="procedures" aria-labelledby="procedures-title">
+    <h2 id="procedures-title">Which other beliefs change?</h2>
+    <p>Withdraw the support for D and its premise C. <strong>Edit</strong> checks the conclusions that depended on D. <strong>Rebuild</strong> restarts from the base facts and keeps stored values at nodes it never revisits.</p>
+    <div class="process" hidden>
+      <div class="graph-controls">
+        <fieldset class="choice">
+          <legend>Procedure</legend>
+          <label><input type="radio" name="procedure" value="edit" checked>Edit</label>
+          <label><input type="radio" name="procedure" value="cached_rebuild">Rebuild</label>
+        </fieldset>
+        <div class="demo-playback">
+          <button id="play-process" type="button" aria-pressed="false">▶ Play</button>
+        </div>
+      </div>
+      <div class="graph-scroll">
+        <svg id="revision-graph" viewBox="0 0 1040 458" role="img" aria-labelledby="graph-title graph-description">
+          <title id="graph-title">Retraction and counterfactual reasoning</title>
+          <desc id="graph-description">A supports C, which supports D. When D is true it supports E and F. When D is false it activates a different path through G and H.</desc>
+        </svg>
+      </div>
+      <div class="process-steps" role="group" aria-label="Graph stages"></div>
+      <p id="stage-explanation" aria-live="polite"></p>
+    </div>
+    <p class="figure-note">In this example, retraction alone changes <strong>three of six</strong> other beliefs under Edit and <strong>one of six</strong> under Rebuild. Assigning D a new value is a separate step. T means true, F means false and U means unknown.</p>
+  </section>
 
-<noscript><p>Enable JavaScript to step through the graph: infer → retract D (T → F) → backward retraction, forward retraction and recomputation.</p></noscript>
-</section>
+  <section class="story" id="results" aria-labelledby="results-title">
+    <h2 id="results-title">Can language models predict what changes?</h2>
+    <p>We scored each model against the answers required by the procedure it followed. During forward retraction under Edit, the four models scored <strong>36–85%</strong> on beliefs that should stay fixed and <strong>2–8%</strong> on those that should change.</p>
+    <table class="accuracy">
+      <caption>Accuracy after forward retraction under Edit</caption>
+      <thead>
+        <tr><th scope="col">Model</th><th scope="col">Value should stay</th><th scope="col">Value should change</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Qwen3-4B</th><td><span style="--score:85%">85%</span></td><td><span style="--score:4%">4%</span></td></tr>
+        <tr><th scope="row">Qwen3-14B</th><td><span style="--score:73%">73%</span></td><td><span style="--score:8%">8%</span></td></tr>
+        <tr><th scope="row">Gemma3-4B</th><td><span style="--score:36%">36%</span></td><td><span style="--score:2%">2%</span></td></tr>
+        <tr><th scope="row">Gemma3-12B</th><td><span style="--score:43%">43%</span></td><td><span style="--score:3%">3%</span></td></tr>
+      </tbody>
+    </table>
+    <p class="figure-note">Bars show accuracy on a 0–100% scale. Preservation scores cover unchanged true or false values only. <a href="https://github.com/leobumjin/SymRet-Dataset/blob/main/experiments/iclr2027/reference/main.csv">Reported means</a></p>
+    <p>We also tested pairs like the <a href="#history">day pass example</a>. Each prompt included the history for one side of the pair. When the two answers should differ, the highest pair accuracy was <strong>4.05%</strong>. A model had to get both answers right to earn credit.</p>
+  </section>
 
-<section class="dataset-statistics" aria-labelledby="statistics-title">
-<h2 id="statistics-title">Dataset Versions</h2>
-<div class="statistics-scroll" role="region" aria-label="Dataset versions" tabindex="0"><table>
-<caption>Validated evaluation candidates · Unreleased</caption>
-<thead><tr><th scope="col">Version</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Support</th><th scope="col">Backward-RHP</th><th scope="col">Forward-RHP</th><th scope="col">Graphs</th><th scope="col">Questions</th></tr></thead>
-<tbody><tr><th scope="row"><a href="v1/">v1</a></th><td>5</td><td>6</td><td>1–2</td><td>None</td><td>None</td><td><a href="v1/#graph-explorer">50</a></td><td>3,252</td></tr></tbody>
-</table></div>
-</section>
-</main><footer class="site-copyright">© 2026 Bumjin Park. All rights reserved.</footer><script src="process.js?v=7"></script></body></html>
+  <section class="story resources" id="resources" aria-labelledby="resources-title">
+    <h2 id="resources-title">Explore the study</h2>
+    <p><a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027">Reproduce the experiments</a> or inspect the <a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027/inputs">paper inputs</a> for the synthetic, ProofWriter and BoardGameQA tasks.</p>
+    <details class="dataset-statistics">
+      <summary>SymRet v1 · Development dataset</summary>
+      <p>This separate collection illustrates the <a href="rules/">rules</a> and <a href="tasks/">tasks</a> with a <a href="v1/#graph-explorer">graph explorer</a>.</p>
+      <div class="statistics-scroll" role="region" aria-label="Dataset versions" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Version</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Support</th><th scope="col">Backward-RHP</th><th scope="col">Forward-RHP</th><th scope="col">Graphs</th><th scope="col">Questions</th></tr></thead>
+          <tbody><tr><th scope="row"><a href="v1/">v1</a></th><td>5</td><td>6</td><td>1–2</td><td>None</td><td>None</td><td><a href="v1/#graph-explorer">50</a></td><td>3,252</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+</main>
+<footer class="site-copyright">© 2026 Bumjin Park. All rights reserved.</footer>
+<script src="process.js?v=8"></script>
+</body>
+</html>
