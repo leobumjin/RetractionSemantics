@@ -15,27 +15,80 @@ function example(id) {
 }
 
 test('withdrawing the same notice reveals the last remaining notice in each history', () => {
-  const rows = [...example('history').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].slice(1);
-  const cases = rows.map(([, row]) => {
-    const [earlier, before, after] = [...row.matchAll(/<td>(.*?)<\/td>/g)]
-      .map(([, cell]) => cell.replace(/<[^>]+>/g, '').trim());
-    const history = earlier.split(/\s*→\s*/);
-    assert.equal(after, history.at(-1));
-    return {history, before, after};
+  const figures = [...example('history').matchAll(/<figure>([\s\S]*?)<\/figure>/g)];
+  const cases = figures.map(([, figure]) => {
+    const caption = figure.match(/<figcaption>(.*?)<\/figcaption>/)[1];
+    const [first, second, withdrawn] = caption.replace(/<[^>]+>/g, '').split(/\s*→\s*/);
+    assert.ok(caption.includes(`<s>${withdrawn}</s>`));
+    assert.ok(figure.includes(`#${first.toLowerCase()}"`));
+    assert.ok(figure.includes('#notice"'));
+    const branch = figure.match(/library\.svg#(east|west)"/)[1];
+    const base = read('assets/library.svg').split(`<symbol id="${branch}"`)[1].split('</symbol>')[0];
+    assert.ok(base.includes(`href="#${second.toLowerCase()}"`));
+    return [branch, first, second, withdrawn];
   });
-  assert.equal(cases.length, 2);
-  assert.deepEqual(cases[0].history, [...cases[1].history].reverse());
-  assert.equal(cases[0].before, cases[1].before);
-  assert.notEqual(cases[0].after, cases[1].after);
+  assert.deepEqual(cases, [
+    ['east', 'Open', 'Closed', 'Open'],
+    ['west', 'Closed', 'Open', 'Open'],
+  ]);
 });
 
-test('Edit and Rebuild show both borrowing answers without playback or a selection', () => {
+test('both procedures start with Allowed and show their final answers without interaction', () => {
   const comparison = example('procedures');
-  const answers = [...comparison.matchAll(/<h3>(\w+)<\/h3>\s*<p class="answer"><strong[^>]*>(\w+)<\/strong>/g)];
-  assert.deepEqual(answers.map(([, method, answer]) => [method, answer]), [
-    ['Edit', 'Unknown'], ['Rebuild', 'Allowed'],
-  ]);
+  const answers = [...comparison.matchAll(/<h3>(\w+)<\/h3>([\s\S]*?)<p class="answer">(.*?)<\/p>/g)];
+  assert.deepEqual(answers.map(([, method, diagram, text]) => {
+    assert.match(diagram, /#posted"/);
+    assert.match(diagram, /#allowed"/);
+    assert.equal(diagram.includes('#unknown"'), method === 'Edit');
+    assert.match(text, /aria-hidden="true">Allowed<\/span>/);
+    return [method, text.replace(/<span class="original".*?<\/span>|<[^>]+>/g, '')];
+  }), [['Edit', 'Unknown'], ['Rebuild', 'Allowed (stored)']]);
   assert.doesNotMatch(home, /process\.js/);
+});
+
+test('all illustrations resolve and playback respects reduced motion', () => {
+  const sprite = read('assets/library.svg');
+  for (const [, id] of (home + sprite).matchAll(/href="(?:assets\/library\.svg)?#([\w-]+)"/g)) {
+    assert.ok((home + sprite).includes(`id="${id}"`), `Missing #${id}`);
+  }
+  const css = read('motion.css');
+  const guard = css.indexOf('@media screen and (prefers-reduced-motion: no-preference)');
+  assert.ok(guard !== -1);
+  assert.doesNotMatch(css.slice(0, guard), /animation:/);
+  assert.match(css.slice(guard), /\.is-playing/);
+  for (const name of ['history', 'edit-rebuild']) {
+    for (const ext of ['gif', 'png']) {
+      assert.ok(fs.existsSync(path.join(__dirname, '../../assets', name + '.' + ext)));
+    }
+  }
+});
+
+test('figures play independently and reset only after leaving the viewport', () => {
+  const vm = require('node:vm');
+  const script = read('motion.js');
+  vm.runInNewContext(script, {window: {}}); // The static fallback needs no observer.
+  let update;
+  const observed = [];
+  class IntersectionObserver {
+    constructor(callback) { update = callback; }
+    observe(figure) { observed.push(figure); }
+  }
+  const figures = Array.from(home.matchAll(/ data-motion\b/g), () => ({
+    classList: {add() { this.active = true; }, remove() { this.active = false; }, active: false},
+  }));
+  const document = {querySelectorAll: selector => selector === '[data-motion]' ? figures : []};
+  vm.runInNewContext(script, {document, window: {IntersectionObserver}, IntersectionObserver});
+  assert.equal(observed.length, 2);
+  const scroll = (a, b) => {
+    update([a, b].map((ratio, i) => ({
+      target: observed[i], intersectionRatio: ratio, isIntersecting: ratio > 0,
+    })));
+    return figures.map(f => f.classList.active);
+  };
+  assert.deepEqual(scroll(0.5, 0.1), [true, false]);
+  assert.deepEqual(scroll(0.1, 0.8), [true, true]);
+  assert.deepEqual(scroll(0, 1), [false, true]);
+  assert.deepEqual(scroll(0.9, 0), [true, false]);
 });
 
 test('the paper links lead to the rule and task statements and their examples', () => {

@@ -34,16 +34,29 @@
 
 RetractionSemantics studies how the order of evidence and the rules for
 withdrawing it determine which beliefs change.
-In the [library example](https://leobumjin.github.io/RetractionSemantics/#history),
-two libraries post “Open” at noon, then both withdraw that notice. The
-latest remaining notice says “Closed” at one library and “Open” at the
-other. Only the order of their earlier notices differs.
 
-We [compare two procedures](https://leobumjin.github.io/RetractionSemantics/#procedures)
-on the same reasoning state. **Edit** follows the dependencies affected by
-the withdrawal. **Rebuild** restarts from the base facts and retains stored
-values at nodes it never revisits. The two procedures can prescribe different
-answers, so we score each against its own symbolic reference.
+In the [library example](https://leobumjin.github.io/RetractionSemantics/#history),
+two libraries post “Open” at noon and withdraw that notice an hour later.
+Their earlier notices came in opposite orders.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/history.png">
+    <img src="assets/history.gif" width="740" alt="Both libraries retract the same noon notice. East returns to Closed, while West stays Open.">
+  </picture>
+</p>
+
+Even with the same history, the [update procedure](https://leobumjin.github.io/RetractionSemantics/#procedures)
+matters. **Edit** follows the dependencies affected by the withdrawal.
+**Rebuild** restarts from the base facts and retains stored values at nodes
+it never revisits. We score each procedure against its own symbolic reference.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/edit-rebuild.png">
+    <img src="assets/edit-rebuild.gif" width="860" alt="When the only notice is withdrawn, Edit changes borrowing to Unknown. Rebuild keeps its stored answer, Allowed.">
+  </picture>
+</p>
 
 Across the four models, forward retraction under Edit yielded **36–85%**
 accuracy on true or false beliefs that should stay fixed and **2–8%**

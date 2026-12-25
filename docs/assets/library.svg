@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 176">
+  <!-- Architectural details shared by the two branches. -->
+  <defs>
+    <g id="column" stroke="#394451" stroke-width="1.35" stroke-linejoin="round">
+      <path fill="#fff" d="M-6 0H6L7 65H-7Z"/>
+      <path fill="#e7ebed" stroke="none" d="M2 0H6L7 65H2Z"/>
+      <path fill="none" stroke="#929da8" stroke-width=".95" d="M-3 5L-4 60M1 5V60M4 5L5 60"/>
+      <path fill="#fff" d="M-9-3H9V1L6 4H-6L-9 1ZM-8 61H8V65H-8ZM-10 65H10V69H-10Z"/>
+    </g>
+    <g id="window" stroke="#455462" stroke-width="1.3">
+      <path fill="#d9e4e7" d="M-11 49V11a11 11 0 1 1 22 0v38Z"/>
+      <path fill="none" d="M0 0V49M-11 12H11M-11 28H11"/>
+      <path fill="#fff" d="M-13 49H13V52H-13Z"/>
+      <path stroke="white" stroke-width="1.5" d="M-8 20l4-4M-8 25l6-6M3 40l5-5"/>
+    </g>
+    <g id="tree" stroke="#4b655e" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4">
+      <path fill="#e0ece5" d="M0 0C-16-2-18-14-11-25C-14-41-4-56 1-56C9-53 13-36 12-30C21-20 17 0 0 0Z"/>
+      <path fill="#cadcd1" stroke="none" d="M3-50Q15-19 4-2Q23-9 11-30Q11-42 3-50"/>
+      <path fill="none" d="M1 17V-40M1-8L-7-19M1-24L7-31M1-15L10-23"/>
+    </g>
+    <g id="building" stroke="#394451" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="#f1f4f5" d="M37 77H243V154H37Z"/>
+      <path fill="#dfe5e8" stroke="none" d="M37 78H243V85H37ZM37 140H243V154H37Z"/>
+      <path fill="none" stroke="#a1acb6" stroke-width="1" d="M38 90H242M38 138H242M38 146H242"/>
+      <use href="#window" x="69" y="86"/><use href="#window" x="211" y="86"/>
+      <path fill="#465566" d="M109 152V105a31 29 0 1 1 62 0v47Z"/>
+      <path fill="none" stroke="#ccd8df" stroke-width="1" d="M114 152V105a26 24 0 1 1 52 0v47M114 104H166M140 81V152M118 140H162M118 144H162"/>
+      <use href="#column" x="44" y="83"/><use href="#column" x="94" y="83"/>
+      <use href="#column" x="186" y="83"/><use href="#column" x="236" y="83"/>
+      <path fill="#e2e7ea" d="M29 152H251V157H29ZM25 157H255V162H25ZM21 162H259V167H21Z"/>
+      <path fill="#fff" d="M34 53H246V78H34Z"/>
+      <path fill="#e6ebee" d="M28 50H252V55H28ZM30 78H250V82H30Z"/>
+      <path d="M8 167H272M52 171H103M173 171H230" stroke-width="1.1"/>
+      <use href="#tree" x="20" y="146" transform="translate(4 24) scale(.84)"/>
+      <use href="#tree" x="260" y="146" transform="translate(42 24) scale(.84)"/>
+      <path fill="none" stroke="#a1acb6" stroke-width="1" d="M42 65H59M221 65H238"/>
+    </g>
+    <g id="pediment" stroke="#394451" stroke-width="1.7" stroke-linejoin="round">
+      <path fill="#f1f4f5" d="M26 50L140 5L254 50Z"/>
+      <path fill="#fff" d="M49 46L140 11L231 46Z"/>
+      <path fill="#f5e7ea" stroke="#843c53" d="M140 28Q133 22 122 23V36Q131 35 140 40Q148 35 158 36V23Q147 22 140 28Z"/>
+      <path fill="none" stroke="#843c53" d="M140 28V40M118 26V39Q130 38 137 42M162 26V39Q150 38 143 42"/>
+    </g>
+    <g id="dome" stroke="#394451" stroke-width="1.65" stroke-linejoin="round">
+      <path fill="#edf1f3" d="M31 50L47 39H233L249 50Z"/>
+      <path fill="#e1ebed" d="M83 45Q91 12 140 10Q189 12 197 45Z"/>
+      <path fill="#fff" d="M104 45Q110 12 140 10Q170 12 176 45Z"/>
+      <path fill="none" d="M140 9V3M132 9H148M57 44H79M201 44H223"/>
+      <path fill="#fff" d="M79 45H201V50H79Z"/>
+      <circle cx="140" cy="30" r="12" fill="#fff"/>
+      <path stroke="#843c53" stroke-width="2.2" stroke-linecap="round" d="M140 21V30"/>
+    </g>
+
+    <!-- A sign hangs over the doors. The top notice can be lifted away. -->
+    <g id="frame" stroke-linejoin="round">
+      <path d="M99 99L107 80M181 99L173 80" fill="none" stroke="#394451" stroke-width="1.6"/>
+      <path fill="#20303d" opacity=".14" d="M81 100H201V140H81Z"/>
+      <rect x="80" y="96" width="120" height="40" rx="2" stroke="currentColor" stroke-width="2"/>
+      <rect x="84" y="100" width="112" height="32" stroke="currentColor" opacity=".5" stroke-width="1" fill="none"/>
+      <path d="M90 116h3M187 116h3" stroke="currentColor" stroke-width="2"/>
+    </g>
+    <g id="open">
+      <use href="#frame" color="#22604d" fill="#e1f0e7"/>
+      <text x="140" y="123" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="21" letter-spacing="1.2" fill="#205c4a">OPEN</text>
+    </g>
+    <g id="closed">
+      <use href="#frame" color="#80354c" fill="#fae9ed"/>
+      <text x="140" y="123" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="19" fill="#80354c">CLOSED</text>
+    </g>
+    <g id="noon">
+      <rect x="78" y="94" width="124" height="44" rx="2" fill="#24624f" stroke="#163e33" stroke-width="1.4"/>
+      <rect x="82" y="98" width="116" height="36" rx="1" fill="none" stroke="#fffc" stroke-width="1"/>
+      <circle cx="89" cy="116" r="1.8" fill="#fff"/><circle cx="191" cy="116" r="1.8" fill="#fff"/>
+      <text x="140" y="124" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="23" letter-spacing="1.4" fill="#fff">OPEN</text>
+    </g>
+  </defs>
+  <symbol id="east" viewBox="0 0 280 176">
+    <use href="#building"/><use href="#pediment"/>
+    <text x="140" y="72" font-family="Georgia,serif" font-size="16.5" letter-spacing="1" text-anchor="middle" fill="#26374c">EAST LIBRARY</text>
+    <use href="#closed"/>
+  </symbol>
+  <symbol id="west" viewBox="0 0 280 176">
+    <use href="#building"/><use href="#dome"/>
+    <text x="140" y="72" font-family="Georgia,serif" font-size="16.5" letter-spacing="1" text-anchor="middle" fill="#26374c">WEST LIBRARY</text>
+    <use href="#open"/>
+  </symbol>
+  <symbol id="notice" viewBox="0 0 280 176">
+    <use href="#noon"/>
+  </symbol>
+
+  <!-- Larger signs keep the paired reasoning diagrams legible on small screens. -->
+  <symbol id="branch" viewBox="0 0 280 176">
+    <use href="#building"/><use href="#pediment"/>
+    <path stroke="#526173" stroke-width="2" d="M78 66H202"/>
+    <rect x="75" y="84" width="130" height="62" rx="2" fill="#f9ecf0" stroke="#7e304a" stroke-width="3.5"/>
+    <text x="140" y="134" font-family="Georgia,serif" font-size="56" font-weight="bold" text-anchor="middle" fill="#7e304a">?</text>
+  </symbol>
+  <symbol id="posted" viewBox="0 0 280 176">
+    <rect x="72" y="81" width="136" height="68" rx="2" fill="#24624f" stroke="#163e33" stroke-width="2"/>
+    <text x="140" y="127" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="36" fill="#fff">OPEN</text>
+  </symbol>
+  <symbol id="book" viewBox="0 0 142 106">
+    <g stroke="#344253" stroke-width="2" stroke-linejoin="round">
+      <path fill="#aebec4" d="M6 23Q32 12 71 32Q107 12 136 23V90Q100 81 76 95H66Q42 81 6 90Z"/>
+      <path fill="#fff" d="M11 15Q40 9 71 26Q102 9 131 15V84Q104 77 71 91Q38 77 11 84Z"/>
+      <path fill="#fff" d="M16 9Q43 5 71 22Q99 5 126 9V78Q98 74 71 89Q44 74 16 78Z"/>
+      <path fill="#f0f3f5" stroke="none" d="M70 24Q63 18 56 17V80L70 87ZM72 24Q79 18 86 17V80L72 87Z"/>
+      <path d="M71 22V89" fill="none"/>
+      <path d="M24 23Q43 22 60 30M24 32Q43 31 60 39M24 41Q43 40 60 48M24 50Q43 49 60 57M24 59Q36 58 45 61M82 30Q99 22 118 23M82 39Q99 31 118 32M82 48Q99 40 118 41M82 57Q99 49 118 50" stroke-width="1.5" stroke="#8f9ba8" fill="none"/>
+      <path fill="#963f5b" stroke="#81334d" stroke-width="1" d="M45 11L53 13V42L49 37L45 39Z"/>
+    </g>
+  </symbol>
+  <symbol id="allowed" viewBox="0 0 56 56">
+    <circle cx="28" cy="28" r="26" fill="#e2f1e8" stroke="#24624f" stroke-width="2.5"/>
+    <path d="M15 28L24 37L41 19" fill="none" stroke="#24624f" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  </symbol>
+  <symbol id="unknown" viewBox="0 0 56 56">
+    <circle cx="28" cy="28" r="26" fill="#f8e6eb" stroke="#7e304a" stroke-width="2.5"/>
+    <text x="28" y="41" text-anchor="middle" font-size="39" font-weight="bold" font-family="Georgia,serif" fill="#7e304a">?</text>
+  </symbol>
+</svg>

@@ -115,7 +115,7 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px }
 }
 .story p + p { margin-top: 22px }
 
-/* The last earlier notice becomes decisive in both rows. */
+/* The two libraries share a single timeline. */
 .history-example {
   display: grid;
   grid-template-columns: minmax(240px, 1fr) minmax(475px, 1.7fr);
@@ -123,59 +123,12 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px }
   align-items: center;
   border-color: var(--rule);
 }
-.histories, .accuracy { border-block: 1px solid var(--rule) }
-.histories tbody tr:last-child > *, .accuracy tbody tr:last-child > * { border-bottom: none }
-.histories {
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.45;
-}
-.histories th, .histories td { text-align: center; padding: 12px 5px; border-color: var(--line) }
-.histories thead th { color: var(--muted); font-size: 13px; font-weight: 500 }
-.histories th:first-child { text-align: left; padding-left: 0 }
-.histories tbody th { font: 400 19px/1.4 var(--serif) }
-.histories td:nth-child(2) { color: var(--muted); white-space: nowrap }
-.histories td span { margin-inline: 7px; color: var(--rule) }
-.histories td b { font-weight: 600; color: var(--ink) }
-.histories tr > :last-child { border-left: 1px solid var(--line) }
-.histories .closed, .comparison .unknown { color: var(--wine) }
-.histories .open, .comparison .open { color: var(--green) }
-
-/* One chain of support, followed by the two answers to the same question. */
-.comparison { margin: 26px 0 0; color: var(--ink); text-align: center }
-.inference {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: clamp(12px, 2vw, 30px);
-  font: 400 clamp(19px, 2.5vw, 25px)/1.3 var(--serif);
-  letter-spacing: -.02em;
-  text-wrap: balance;
-}
-.inference [aria-hidden] { color: var(--rule); font-family: system-ui, sans-serif }
-.comparison .withdrawal { max-width: none; margin: 16px auto 0; text-wrap: balance }
-.outcomes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 19px;
-}
-.outcomes > div { position: relative; padding: 28px clamp(18px, 4vw, 50px) 0 }
-.outcomes > div::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 50%;
-  height: 17px;
-  border: solid var(--rule);
-  border-width: 1px 0 0 1px;
-}
-.outcomes > div + div::before { inset-inline: 0 50%; border-width: 1px 1px 0 0 }
-.outcomes h3 { margin: 0; font: 400 25px/1.25 var(--serif) }
-.outcomes .answer { margin: 5px 0 0; font-size: 15px }
-.outcomes .answer + p { margin: 9px auto 0; max-width: 38ch; font-size: 15px; color: var(--muted); line-height: 1.65 }
 #results { padding-bottom: 0 }
 
 /* Accuracy conditional on a value staying fixed or changing. */
+.accuracy tbody tr:last-child > * { border-bottom: none }
 .accuracy {
+  border-block: 1px solid var(--rule);
   margin-top: 20px;
   background: transparent;
   color: var(--ink);
@@ -204,25 +157,11 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px }
 @media (max-width: 860px) {
   .history-example { grid-template-columns: minmax(0, 1fr); gap: 20px }
   .story { padding: 32px 0 }
-  .outcomes > div { padding-inline: 16px }
 }
 @media (max-width: 600px) {
   .home-hero { padding: 18px 0 22px }
   .home-hero .lead, .story { font-size: 15px }
   .paper-links { column-gap: 17px; row-gap: 8px; font-size: 12px }
-  .histories { font-size: 13px }
-  .histories thead th { font-size: 12px; text-wrap: balance }
-  .histories tbody th { font-size: 16px }
-  .histories th, .histories td { padding: 10px 4px }
-  .histories td span { margin-inline: 2px }
-  .inference { font-size: 17px; gap: 6px }
-  .inference [aria-hidden] { font-size: 14px }
-  .comparison .withdrawal { font-size: 14px }
-  .outcomes > div { padding: 23px 10px 0 0 }
-  .outcomes > div + div { padding: 23px 0 0 10px }
-  .outcomes h3 { font-size: 22px }
-  .outcomes .answer, .outcomes .answer + p { font-size: 13px }
-  .outcomes .answer + p { text-align: left; line-height: 1.55 }
   .accuracy { font-size: 12px }
   .accuracy th, .accuracy td { padding: 10px 5px }
   .accuracy th:first-child { width: 32% }
@@ -232,7 +171,5 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px }
 }
 @media (max-width: 374px) {
   .paper-links { column-gap: 13px; font-size: 11px }
-  .histories, .histories thead th, .accuracy { font-size: 11px }
-  .histories td span { margin: 0 }
-  .inference { font-size: 15px; gap: 3px }
+  .accuracy { font-size: 11px }
 }

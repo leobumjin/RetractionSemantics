@@ -1,0 +1,171 @@
+/* Each illustration reads as a complete comparison even without playback. */
+[data-motion] { margin-inline: auto; width: 100%; text-align: center; color: var(--ink) }
+[data-motion] svg { display: block; width: 100%; height: auto }
+.scene-time {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 14px;
+  color: var(--muted);
+  font: 500 14px/1.5 system-ui, sans-serif;
+}
+.scene-time::before, .scene-time::after { content: ""; height: 1px; background: var(--line) }
+.scene-time span { grid-area: 1 / 2 }
+.branches, .outcomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.histories { max-width: 590px }
+.branches { margin-top: 18px; gap: 4% }
+.branches figure { margin: 0 }
+.hour { transform-origin: 140px 30px; transform: rotate(30deg) }
+.branches figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .55em;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.branches figcaption span { color: var(--rule) }
+.branches s { position: relative; text-decoration: none; color: #696d77; font-weight: 600 }
+.branches s::after {
+  content: "";
+  position: absolute;
+  inset: 53% -4% auto;
+  height: 1.5px;
+  background: var(--wine);
+  transform-origin: left;
+}
+.branches .closed, .outcomes strong.unknown { --status: var(--wine) }
+.branches .open, .outcomes strong.open { --status: var(--green) }
+.branches strong, .outcomes .answer strong { color: var(--status) }
+.branches b { font-weight: 400 }
+.answer .original { color: var(--green) }
+
+.comparison { margin-top: 26px }
+.outcomes { margin-top: 20px }
+.outcomes > div { padding-inline: clamp(14px, 3vw, 38px) }
+.outcomes > div + div { border-left: 1px solid var(--line) }
+.outcomes h3 { margin: 0; font: 400 25px/1.25 var(--serif) }
+.outcomes svg { max-width: 366px; margin: 8px auto }
+.outcomes .answer { display: grid; font-size: 17px }
+.answer > * { grid-area: 1 / 1 }
+.answer .original { font-weight: bold }
+.outcomes .answer + p { margin: 8px auto 0; max-width: 38ch; font-size: 15px; color: var(--muted); line-height: 1.65 }
+.link, .stop path {
+  fill: none;
+  stroke: var(--path, var(--wine));
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rebuild .link { --path: #9198a2 }
+.signal { fill: var(--wine); stroke: white; stroke-width: 2 }
+.first, .second, .before, .notice, .original, .signal { opacity: 0 }
+
+@media (max-width: 600px) {
+  .scene-time { font-size: 13px; column-gap: 8px }
+  .branches { gap: 2%; margin-top: 12px }
+  .branches figcaption { font-size: clamp(10px, 3.25vw, 15px); gap: .28em; margin-top: 6px }
+  .outcomes > div { padding: 0 10px 0 0 }
+  .outcomes > div + div { padding: 0 0 0 10px }
+  .outcomes h3 { font-size: 22px }
+  .outcomes .answer { font-size: 14px }
+  .outcomes .answer + p { font-size: 13px; text-align: left; line-height: 1.55 }
+}
+
+/* The two branches advance together. Both start the afternoon with the same
+   green sign, which lifts to reveal the second notice underneath. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .is-playing { --timing: 5s ease-in-out both }
+  .is-playing .notice { transform-origin: 140px 116px }
+  .histories.is-playing .hour { animation: hour var(--timing) }
+  .histories.is-playing .first { animation: first var(--timing) }
+  .histories.is-playing .second { animation: second var(--timing) }
+  .histories.is-playing .before { animation: third var(--timing) }
+  .histories.is-playing .after { animation: retract var(--timing) }
+  .histories.is-playing .notice { animation: post-and-lift var(--timing) }
+  .is-playing .branches b { animation: earliest var(--timing) }
+  .is-playing .branches strong { animation: uncover var(--timing) }
+  .is-playing .branches span:first-of-type { animation: show-first-arrow var(--timing) }
+  .is-playing .branches span:last-of-type { animation: show-second-arrow var(--timing) }
+  .is-playing .branches s { animation: withdraw var(--timing) }
+  .is-playing .branches s::after { animation: strike var(--timing) }
+
+  .comparison.is-playing .before { animation: noon var(--timing) }
+  .comparison.is-playing .after { animation: one-pm var(--timing) }
+  .comparison.is-playing .notice { animation: lift-sign var(--timing) }
+  .is-playing .link { animation: lose-support var(--timing) }
+  .is-playing .signal { animation: follow var(--timing) }
+  .is-playing .rebuild .signal { animation-name: break-off }
+  .is-playing .stop { animation: stop var(--timing) }
+  .is-playing .original { animation: previous-answer var(--timing) }
+  .is-playing .revised { animation: final-answer var(--timing) }
+  .is-playing svg .revised { transform-origin: 29px 29px; animation-name: stamp }
+}
+
+@keyframes hour {
+  0%, 18% { transform: rotate(-60deg) }
+  23%, 39% { transform: rotate(-30deg) }
+  45%, 63% { transform: rotate(0deg) }
+  70%, 100% { transform: rotate(30deg) }
+}
+@keyframes first { 0%, 18% { opacity: 1 } 22%, 100% { opacity: 0 } }
+@keyframes second { 0%, 20%, 42%, 100% { opacity: 0 } 23%, 39% { opacity: 1 } }
+@keyframes third { 0%, 41%, 66%, 100% { opacity: 0 } 45%, 63% { opacity: 1 } }
+@keyframes retract { 0%, 66% { opacity: 0 } 70%, 100% { opacity: 1 } }
+@keyframes post-and-lift {
+  0%, 40% { opacity: 0; transform: translateY(-50px) rotate(4deg) }
+  45% { opacity: 1; transform: translateY(3px) }
+  48%, 67% { opacity: 1; transform: none }
+  70% { opacity: 1; transform: translateY(3px) rotate(2deg) }
+  78% { opacity: 1; transform: translate(9px, -55px) rotate(-7deg) }
+  85%, 100% { opacity: 0; transform: translate(18px, -102px) rotate(-10deg) }
+}
+@keyframes show-first-arrow { 0%, 18% { opacity: 0 } 22%, 100% { opacity: 1 } }
+@keyframes show-second-arrow { 0%, 40% { opacity: 0 } 45%, 100% { opacity: 1 } }
+@keyframes earliest {
+  0%, 18% { color: var(--status); font-weight: 700 }
+  23%, 100% { color: var(--muted); font-weight: 400 }
+}
+@keyframes uncover {
+  0%, 18% { opacity: 0 }
+  23%, 40%, 78%, 100% { opacity: 1; color: var(--status); font-weight: 700 }
+  46%, 70% { opacity: 1; color: var(--muted); font-weight: 400 }
+}
+@keyframes withdraw {
+  0%, 40% { opacity: 0 }
+  46%, 69% { opacity: 1; color: var(--green) }
+  78%, 100% { opacity: 1; color: #696d77 }
+}
+@keyframes strike { 0%, 69% { transform: scaleX(0) } 78%, 100% { transform: scaleX(1) } }
+
+/* After retraction Edit reaches the book. Rebuild never revisits it. */
+@keyframes noon { 0%, 35% { opacity: 1 } 40%, 100% { opacity: 0 } }
+@keyframes one-pm { 0%, 40% { opacity: 0 } 45%, 100% { opacity: 1 } }
+@keyframes lift-sign {
+  0%, 40% { opacity: 1; transform: none }
+  44% { opacity: 1; transform: translateY(3px) rotate(2deg) }
+  52% { opacity: 1; transform: translate(9px, -55px) rotate(-7deg) }
+  59%, 100% { opacity: 0; transform: translate(18px, -102px) rotate(-10deg) }
+}
+@keyframes lose-support { 0%, 54% { stroke: var(--green) } 66%, 100% { stroke: var(--path, var(--wine)) } }
+@keyframes follow {
+  0%, 54% { opacity: 0; transform: translateX(0) }
+  57% { opacity: 1 }
+  73% { opacity: 1; transform: translateX(58px) }
+  76%, 100% { opacity: 0; transform: translateX(62px) }
+}
+@keyframes break-off {
+  0%, 54% { opacity: 0; transform: translateX(0) }
+  57% { opacity: 1 }
+  62% { opacity: 1; transform: translateX(24px) }
+  66%, 100% { opacity: 0; transform: translateX(26px) }
+}
+@keyframes stop { 0%, 61% { opacity: 0 } 66%, 100% { opacity: 1 } }
+@keyframes previous-answer { 0%, 72% { opacity: 1 } 76%, 100% { opacity: 0 } }
+@keyframes final-answer { 0%, 76% { opacity: 0 } 81%, 100% { opacity: 1 } }
+@keyframes stamp {
+  0%, 74% { opacity: 0; transform: scale(.75) }
+  79% { opacity: 1; transform: scale(1.1) }
+  84%, 100% { opacity: 1; transform: scale(1) }
+}
