@@ -10,7 +10,28 @@
 }
 html { scroll-padding-top: 24px }
 ::selection { background: #efe2e6 }
-.home-hero { padding: 30px 0 36px }
+.home-hero { padding: 30px 0 36px; max-width: none }
+.home-hero .wordmark { margin: 0; font-size: clamp(28px, 9.65vw, 80px); line-height: 1.12 }
+/* Keep a selectable R under the original retraction mark. */
+.wordmark .initial {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  width: .82em;
+  letter-spacing: normal;
+}
+.initial img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 145%;
+  height: auto;
+  transform: translate(-50%, -51.5%);
+  background: #fff;
+}
+@media print, (forced-colors: active) {
+  .initial img { display: none }
+}
 .research-question {
   margin: 20px auto 16px;
   color: var(--ink);
@@ -186,7 +207,6 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px }
   .outcomes > div { padding-inline: 16px }
 }
 @media (max-width: 600px) {
-  .home-brand { letter-spacing: -2.5px }
   .home-hero { padding: 18px 0 22px }
   .home-hero .lead, .story { font-size: 15px }
   .paper-links { column-gap: 17px; row-gap: 8px; font-size: 12px }

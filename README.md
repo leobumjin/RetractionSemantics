@@ -1,5 +1,5 @@
 <h1 align="center">
-  SymRet <img src="docs/assets/logo.webp" alt="SymRet logo" width="64" height="64" align="absmiddle">
+  RetractionSemantics <img src="docs/assets/logo.webp" alt="" width="56" height="56" align="absmiddle">
 </h1>
 
 <h3 align="center">How much can one retraction change?</h3>
@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://leobumjin.github.io/SymRet-Dataset/">Project page</a> ·
-  <a href="https://leobumjin.github.io/SymRet-Dataset/rules/">Rule Statement</a> ·
-  <a href="https://leobumjin.github.io/SymRet-Dataset/tasks/">Task Statement</a> ·
-  <a href="https://leobumjin.github.io/SymRet-Dataset/#results">Model results</a>
+  <a href="https://leobumjin.github.io/RetractionSemantics/">Project page</a> ·
+  <a href="https://leobumjin.github.io/RetractionSemantics/rules/">Rule Statement</a> ·
+  <a href="https://leobumjin.github.io/RetractionSemantics/tasks/">Task Statement</a> ·
+  <a href="https://leobumjin.github.io/RetractionSemantics/#results">Model results</a>
 </p>
 
 <hr>
@@ -32,13 +32,14 @@
 
 ## What changes when support is withdrawn?
 
-SymRet (Symbolic Retraction) studies which beliefs should change when
-evidence is withdrawn. In the [library example](https://leobumjin.github.io/SymRet-Dataset/#history),
+RetractionSemantics studies how the order of evidence and the rules for
+withdrawing it determine which beliefs change.
+In the [library example](https://leobumjin.github.io/RetractionSemantics/#history),
 two libraries post “Open” at noon, then both withdraw that notice. The
 latest remaining notice says “Closed” at one library and “Open” at the
 other. Only the order of their earlier notices differs.
 
-We [compare two procedures](https://leobumjin.github.io/SymRet-Dataset/#procedures)
+We [compare two procedures](https://leobumjin.github.io/RetractionSemantics/#procedures)
 on the same reasoning state. **Edit** follows the dependencies affected by
 the withdrawal. **Rebuild** restarts from the base facts and retains stored
 values at nodes it never revisits. The two procedures can prescribe different

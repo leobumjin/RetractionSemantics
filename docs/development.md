@@ -1,8 +1,9 @@
-# Development guide
+# RetractionSemantics development guide
 
-A dataset for rule propagation, belief retraction, and counterfactual rule
-propagation on symbolic graphs. The generator and independent reference checker
-implement the shared [Rule Statement](rules/index.html).
+The v1 development dataset illustrates rule propagation, belief retraction
+and counterfactual reasoning on symbolic graphs. The generator and independent
+reference checker implement the shared [Rule Statement](rules/index.html).
+The [paper experiments](../experiments/iclr2027/README.md) use separate inputs.
 Generation and validation require Python 3.11+ and its standard library; no GPU
 or teacher API is required.
 

@@ -1,10 +1,11 @@
 # Belief Maintenance under Retraction in Large Language Models
 
-This directory reproduces the experiments in the [ICLR 2027 manuscript](https://openreview.net/forum?id=o1Y4xIlOo3).
+RetractionSemantics provides the code and data to reproduce the experiments
+in the [ICLR 2027 manuscript](https://openreview.net/forum?id=o1Y4xIlOo3).
 The [frozen inputs](inputs/README.md)
 include the exact parent splits, graph representations, prepared support histories
 and query selections. All reference answers are recomputed locally. The
-[SymRet v1 generator](../../versions/v1/README.md) is independent of this pipeline.
+[v1 development data generator](../../versions/v1/README.md) is independent of this pipeline.
 
 Run the commands below from `experiments/iclr2027/`. Outputs default to
 `runs/iclr2027/` at the repository root. Use the same `--output /path/to/run`

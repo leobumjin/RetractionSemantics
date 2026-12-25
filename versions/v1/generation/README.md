@@ -1,4 +1,4 @@
-# Standalone SymRet v1 generation
+# RetractionSemantics · v1 data generation
 
 Python 3.11+, standard library only. From the repository root:
 

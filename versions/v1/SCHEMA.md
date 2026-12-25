@@ -1,4 +1,4 @@
-# SymRet v1 — Rule Statement contract
+# RetractionSemantics · v1 Rule Statement contract
 
 Semantics: `symret_v1_support1to2_no_rhp_v1`.
 Query schema: `symrev_v1_rule_statement_queries_v1`.

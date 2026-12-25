@@ -1,4 +1,4 @@
-# SymRet v1 — development candidate
+# RetractionSemantics · v1 development data
 
 Width 5 × depth 6 including base, 30 nodes per graph. Support is sampled independently as 1 or 2 for each derived node.
 

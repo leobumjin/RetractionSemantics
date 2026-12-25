@@ -4,18 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="How much can one retraction change? Explore how the order of evidence and the rules for withdrawing it shape which beliefs survive, and how well language models predict the changes.">
-  <title>SymRet · Symbolic Retraction</title>
+  <title>RetractionSemantics · Belief Maintenance under Retraction</title>
   <link rel="icon" href="assets/logo.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=23">
-  <link rel="stylesheet" href="home.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="home.css?v=6">
 </head>
 <body>
 <main>
   <header class="home-hero">
-    <h1 class="home-brand-row">
-      <span class="home-brand">SymRet</span>
-      <span class="brand-logo hero-brand-logo"><img src="assets/logo.webp" alt="" width="1254" height="1254" decoding="sync" fetchpriority="high"></span>
-    </h1>
+    <h1 class="wordmark"><span class="initial">R<img src="assets/logo.webp" alt="" width="80" height="80" decoding="sync" fetchpriority="high"></span>etraction<wbr><span>Semantics</span></h1>
     <p class="research-question">How much can one retraction change?</p>
     <p class="lead">Two reasoning systems can agree on every belief. Withdraw the same piece of evidence from both, and they can reach opposite conclusions.</p>
   </header>
@@ -34,7 +31,7 @@
         <div>
           <a href="https://openreview.net/forum?id=o1Y4xIlOo3">OpenReview <span aria-hidden="true">↗</span></a>
           <a href="#results">Results <span aria-hidden="true">↓</span></a>
-          <a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027">Code &amp; data <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/leobumjin/RetractionSemantics/tree/main/experiments/iclr2027">Code &amp; data <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
@@ -116,7 +113,7 @@
         <tr><th scope="row">Gemma3-12B</th><td><span style="--score:43%">43%</span></td><td><span style="--score:3%">3%</span></td></tr>
       </tbody>
     </table>
-    <p class="figure-note">Bars show accuracy on a 0–100% scale. Preservation scores cover unchanged true or false values only. <a href="https://github.com/leobumjin/SymRet-Dataset/blob/main/experiments/iclr2027/reference/main.csv">Reported means</a></p>
+    <p class="figure-note">Bars show accuracy on a 0–100% scale. Preservation scores cover unchanged true or false values only. <a href="https://github.com/leobumjin/RetractionSemantics/blob/main/experiments/iclr2027/reference/main.csv">Reported means</a></p>
     <p>For pairs like the <a href="#history">two libraries</a>, we gave each model one history at a time. When the answers should differ, the highest accuracy for getting both right was <strong>4.05%</strong>.</p>
   </section>
 </main>

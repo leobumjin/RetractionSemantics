@@ -1,4 +1,4 @@
-# Versioning and local release workflow
+# RetractionSemantics versioning and local releases
 
 Only v1 is registered. It uses fixed 5 × 6 graphs, with one or two initial
 valid supports per derived node. Forward and backward RHP are disabled.
