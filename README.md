@@ -47,94 +47,51 @@ Across the four models, forward retraction under Edit yielded **36–85%**
 accuracy on true or false beliefs that should stay fixed and **2–8%**
 on beliefs that should change. See the [reported results](experiments/iclr2027/reference/main.csv).
 
-## Paper reproduction
+## Paper data
 
-The [ICLR 2027 reproduction guide](experiments/iclr2027/README.md) covers
-retraction diagnostics, On-CF and Off-CF evaluation, SFT and GRPO, cut depth,
-and history-matched pairs.
+The [paper inputs](experiments/iclr2027/inputs/) preserve the graphs, ordered
+support histories, interventions and query selections used in the study.
+Each row counts distinct graphs or theories. The symbolic and English
+representations of a synthetic graph share the same answers and count once.
 
-The [paper inputs](experiments/iclr2027/inputs/README.md) contain 284 training,
-257 validation and 1,735 test graphs or theories, plus a separate history task.
-The paper scores T/F/U predictions. The v1 generator below produces a separate
-development dataset with binary value-change questions.
+| Source | Train | Validation | Test |
+| :--- | ---: | ---: | ---: |
+| [Synthetic](experiments/iclr2027/inputs/synthetic.jsonl.gz) | 100 | 100 | 500 |
+| [ProofWriter](experiments/iclr2027/inputs/proofwriter.jsonl.gz) | 100 | 87 | 944 |
+| [BoardGameQA](experiments/iclr2027/inputs/boardgameqa.jsonl.gz) | 84 | 70 | 291 |
+| **Total** | **284** | **257** | **1,735** |
 
-Check the paper data and recompute the symbolic references with Python 3.11+
-from the repository root. Both commands use only the standard library.
+The separate [history experiment](experiments/iclr2027/inputs/history.json.gz)
+uses 100 validation and 1,000 test graphs. For each graph, we vary the order
+of past support while holding the current beliefs and the withdrawal fixed.
+A control pair tests whether the model can also preserve the same answer.
+
+See the [input schema and example](experiments/iclr2027/inputs/README.md)
+to inspect a test graph and compute its reference answers. Each queried
+belief can be true (T), false (F) or unknown (U).
+
+## Reproduce the experiments
+
+Run these commands from the repository root with Python 3.11 or later.
+They use the standard library to list the runs, show a model prompt and
+check the data and symbolic answers against the [manifest](experiments/iclr2027/inputs/manifest.json).
 
 ```bash
 python3 experiments/iclr2027/run.py plan
+python3 experiments/iclr2027/run.py example synthetic_english
 python3 experiments/iclr2027/run.py verify --full
 ```
 
-## SymRet v1 overview
+The [ICLR 2027 reproduction guide](experiments/iclr2027/README.md) maps
+each paper table to its inference, training and reporting commands.
+It covers forward and backward retraction, counterfactual paths, SFT and
+GRPO, cut depth and history-matched pairs.
 
-The development dataset illustrates four operations on symbolic graphs with
-explicit [rules](https://leobumjin.github.io/SymRet-Dataset/rules/) and support histories.
-
-**Rules + Base beliefs + Query → Resolved belief**
-
-| Task | What it evaluates |
+| Resource | Contents |
 | :--- | :--- |
-| **T1 · Propagation** | Infer node values from base beliefs and ordered rules. |
-| **T2 · Conclusion Retraction** | Retract conclusions that depended on a cancelled belief. |
-| **T3 · Premise Retraction** | Retract upstream premises within a specified cut depth. |
-| **T4 · CF Rule Propagation** | Propagate a counterfactual assignment through applicable rules. |
-
-Beliefs take three values: **T** (True), **F** (False), and **U** (Unknown).
-The newest surviving valid support governs a node's value.
-Explore the tasks through the [interactive examples](https://leobumjin.github.io/SymRet-Dataset/tasks/).
-
-## Dataset versions
-
-| Version | Width | Depth | Support | Backward-RHP | Forward-RHP | Graphs | Questions |
-| :--- | :---: | :---: | :---: | :---: | :---: | ---: | ---: |
-| [v1](versions/v1/README.md) | 5 | 6 | 1–2 | None | None | 50 | 3,252 |
-
-Graphs are disjoint across **train / validation / test: 30 / 10 / 10**.
-Each derived node independently receives one or two initial valid supports.
-
-v1 disables **RHP (Retraction + History-based Propagation)**: retraction restores
-surviving support without activating new rules. Final CF rule propagation remains
-enabled. Counts describe the current validated development candidate.
-
-## Data generation
-
-Graphs, support histories, and reference answers are generated symbolically.
-An independent reference implementation checks the production engine's results.
-Generation uses **Python 3.11+**, with no external dependencies, GPU, or teacher API.
-
-```bash
-bash shells/make_dataset.sh --version v1 --profile evaluation --run trial-001
-python evaluation/evaluate.py --data runs/v1/trial-001/data --output runs/v1/trial-001/audit.json
-```
-
-The current export asks whether a query node's value changed during an operation,
-using `{"value_changed": true}` or `{"value_changed": false}`. Website examples
-illustrate direct U/T/F label questions. See the [schema](versions/v1/SCHEMA.md)
-and [generation guide](versions/v1/generation/README.md) for details.
-
-## Explore locally
-
-```bash
-bash shells/serve.sh
-```
-
-Open **http://127.0.0.1:8000/**. The graph explorer includes **15 previews**,
-five per split, loaded on demand.
-
-## Repository
-
-| Directory | Contents |
-| :--- | :--- |
-| [`docs/`](docs/) | Project website and interactive examples |
-| [`experiments/iclr2027/`](experiments/iclr2027/) | Paper inputs, prompts, inference, training and table reproduction |
-| [`versions/v1/`](versions/v1/) | Generator, configuration, metadata, and schema |
-| [`evaluation/`](evaluation/) | Integrity audits and reference checks |
-| [`shells/`](shells/) | Generation, preview, and release tools |
-| `runs/` · `data/` | Local outputs, excluded from Git |
-
-For validation, preview exports, and local release procedures, see the
-[development guide](docs/development.md) and [versioning guide](docs/versioning.md).
+| [Experiment code](experiments/iclr2027/symret/) | Symbolic procedures, prompts, inference, training and scoring |
+| [Reported results](experiments/iclr2027/reference/) | Means from the main tables, cut-depth comparison and appendix |
+| [Project website](docs/) | Interactive examples and results. Run `bash shells/serve.sh` to preview locally. |
 
 ---
 

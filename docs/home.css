@@ -1,17 +1,20 @@
 /* Research overview */
 :root {
-  --wine: #843e54;
-  --ink: #49373e;
-  --muted: #64595d;
-  --line: #ded7d6;
-  --green: #386349;
+  --wine: #7e304a;
+  --ink: #212533;
+  --muted: #484e59;
+  --line: #d6d7db;
+  --green: #24624f;
+  --rule: #858995;
   --serif: Georgia, "Times New Roman", serif;
 }
 html { scroll-padding-top: 24px }
+::selection { background: #efe2e6 }
+.home-hero { padding: 30px 0 36px }
 .research-question {
-  margin: 21px auto 13px;
+  margin: 20px auto 16px;
   color: var(--ink);
-  font: 400 clamp(26px, 4vw, 36px)/1.2 var(--serif);
+  font: 400 clamp(26px, 4vw, 38px)/1.2 var(--serif);
   letter-spacing: -.02em;
   text-wrap: balance;
 }
@@ -23,46 +26,48 @@ html { scroll-padding-top: 24px }
   line-height: 1.65;
   text-wrap: balance;
 }
-.home-paper{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:26px;
-  border-top:1px solid #ded7d6;
-  padding:26px 0 28px;
+
+.home-paper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  border-top: 1px solid var(--rule);
+  padding: 25px 0 26px;
 }
-.paper-venue{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  padding:8px 26px 8px 0;
-  border-right:1px solid #d5cdcb;
-  color:#35414d;
-  font:400 23px/1 Georgia,"Times New Roman",serif;
+.paper-venue {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 26px 9px 0;
+  border-right: 1px solid var(--line);
+  color: #35414d;
+  font: 400 23px/1 var(--serif);
 }
-.home-paper h2{
-  margin:0;
-  font:400 clamp(19px,2.2vw,23px)/1.3 Georgia,"Times New Roman",serif;
-  text-wrap:balance;
-  color:#49373e;
+.home-paper h2 {
+  margin: 0;
+  font: 400 clamp(19px, 2.2vw, 23px)/1.3 var(--serif);
+  text-wrap: balance;
+  color: var(--ink);
 }
-.home-paper a{color:inherit;text-decoration:none}
-.home-paper a:hover{text-decoration:underline}
-.home-paper a:focus-visible{outline:2px solid #843e54;outline-offset:4px}
-.paper-links{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px 22px;
-  margin-top:8px;
-  color:#843e54;
-  font:600 13px/1.6 Arial,sans-serif;
+.home-paper h2 a { color: inherit }
+.home-paper h2 a, .paper-links a { text-decoration: none }
+.home-paper h2 a:hover, .paper-links a:hover { text-decoration: underline }
+a:focus-visible, .choice label:has(:focus-visible) { outline: 2px solid var(--wine); outline-offset: 4px }
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-top: 9px;
+  font: 600 13px/1.6 system-ui, sans-serif;
 }
-.paper-links span{margin-left:3px;font-weight:400}
-@media(max-width:760px){
-  .home-paper{flex-direction:column;text-align:center;gap:12px;padding:22px 0 24px}
-  .paper-venue{padding:0;border:0;font-size:20px}
-  .paper-venue img{width:90px;height:auto}
-  .paper-links{justify-content:center;margin-top:10px}
+.paper-links a { color: var(--wine); white-space: nowrap }
+.paper-links span { margin-left: 2px; font-weight: 400 }
+@media (max-width: 760px) {
+  .home-paper { flex-direction: column; text-align: center; gap: 12px; padding: 22px 0 24px }
+  .paper-venue { padding: 0; border: 0; font-size: 20px }
+  .paper-venue img { width: 90px; height: auto }
+  .paper-links { justify-content: center; margin-top: 12px }
 }
 
 .story {
@@ -74,7 +79,7 @@ html { scroll-padding-top: 24px }
   margin: 0 0 14px;
   font: 400 clamp(25px, 3.4vw, 32px)/1.2 var(--serif);
   letter-spacing: -.02em;
-  color: var(--wine);
+  color: var(--ink);
   text-wrap: balance;
 }
 .story p { margin: 0; max-width: 810px; text-wrap: pretty }
@@ -93,39 +98,43 @@ html { scroll-padding-top: 24px }
   display: flex;
   align-items: center;
   min-width: 0;
-  padding: 3px;
   margin: 0;
-  width: fit-content;
-  border: 1px solid #d8cdce;
-  background: #f1eee9;
-  border-radius: 8px;
-  font: 600 13px/1.4 system-ui, sans-serif;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  font: 500 14px/1.4 system-ui, sans-serif;
 }
 .choice legend {
   float: left;
-  padding: 0 14px 0 11px;
-  font-weight: 500;
+  padding: 6px 24px 6px 0;
+  color: var(--ink);
+  font: 400 19px/1.3 var(--serif);
 }
-.choice label { position: relative; cursor: pointer; padding: 8px 15px; border-radius: 5px }
-.choice label:hover { background: #fff }
-.choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100% }
-.choice label:has(:checked) { color: #fff; background: var(--wine) }
-.choice label:has(:focus-visible) { outline: 2px solid var(--wine); outline-offset: 3px }
+.choice label { display: inline-flex; align-items: center; gap: 7px; padding: 9px 0; cursor: pointer }
+.choice label + label { margin-left: 20px }
+.choice input { margin: 0; width: 15px; height: 15px; accent-color: var(--wine); cursor: pointer }
+.choice label:hover, .choice label:has(:checked) { color: var(--wine) }
+.choice label:has(:checked) { font-weight: 650 }
+.choice input:focus-visible { outline: 0 }
 
 /* The most recent surviving instruction determines each answer. */
 .history-example {
   display: grid;
   grid-template-columns: minmax(230px, 1fr) minmax(510px, 2fr);
-  gap: clamp(32px, 5vw, 68px);
+  gap: clamp(32px, 5vw, 58px);
   align-items: start;
+  border-color: var(--rule);
 }
 .history-figure { min-width: 0 }
+.history-example var { font: italic 1.2em/1 var(--serif) }
+.histories, .accuracy, .splits { border-block: 1px solid var(--rule) }
+.histories tbody tr:last-child > *, .accuracy tbody tr:last-child > *, .splits :is(tbody tr:last-child, tfoot tr) > * { border-bottom: none }
 .histories {
   table-layout: fixed;
-  margin-top: 17px;
+  margin-top: 12px;
   background: transparent;
   color: var(--ink);
-  font: 500 14px/1.5 system-ui, sans-serif;
+  font: 400 14px/1.5 system-ui, sans-serif;
 }
 .histories th, .histories td {
   text-align: center;
@@ -134,9 +143,12 @@ html { scroll-padding-top: 24px }
 }
 .histories thead th { font-size: 12px; font-weight: 500; color: var(--muted) }
 .histories thead span { margin: 0 5px }
-.histories th:first-child { width: 11% }
+.histories th:first-child { width: 12% }
 .histories th:last-child { width: 18% }
-.histories tbody th { font: 400 21px/1 var(--serif) }
+.histories tbody th { font: 400 17px/1 var(--serif) }
+.histories sub { font-size: .65em }
+.histories strong { display: inline-flex; align-items: baseline; gap: 7px; color: var(--green); font-weight: 600 }
+.histories strong var { font-size: 19px }
 .histories td { position: relative }
 .histories td + td::before {
   content: "→";
@@ -144,32 +156,42 @@ html { scroll-padding-top: 24px }
   left: 0;
   top: 50%;
   transform: translate(-50%, -50%);
-  color: #a89996;
+  color: var(--rule);
 }
-.histories td span { display: inline-block; padding: 5px 8px; border-radius: 4px }
-.histories strong { color: var(--green) }
-.histories strong.denied { color: #9a304c }
+.histories td span { display: inline-block; padding: 4px 6px }
+.histories strong.denied { color: var(--wine) }
 .history-figure:has([value="withdrawn"]:checked) .with-pass,
 .history-figure:has([value="valid"]:checked) .no-pass { display: none }
 .history-figure:has([value="withdrawn"]:checked) td:nth-child(4) span {
-  color: #84767d;
+  color: #71747d;
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
 }
 .history-figure:has([value="withdrawn"]:checked) td:nth-child(3) span,
 .history-figure:has([value="valid"]:checked) td:nth-child(4) span {
-  background: #ede4cc;
-  color: #564322;
+  color: var(--ink);
   font-weight: 650;
 }
 .story .history-explanation { margin-top: 14px; font-size: 14px; line-height: 1.6; min-height: 3.2em }
 
 /* Belief propagation */
-.process { margin-top: 24px }
+.process { margin-top: 24px; padding: 13px 0 0; border: 0; border-top: 1px solid var(--rule); border-radius: 0 }
+.process .process-steps { border-radius: 0; border: 0; border-block: 1px solid var(--line) }
+.process .process-steps button, .process .process-steps button[aria-current="step"] { background: #f7f7f8; color: var(--ink) }
+.process .process-steps button:nth-child(1) { --stage-color: #e4eee9 }
+.process .process-steps button:nth-child(2) { --stage-color: #f4e8d7 }
+.process .process-steps button:nth-child(3) { --stage-color: #efe0e6 }
+.demo-playback #play-process { background: #fff; border-radius: 3px; color: var(--wine); border-color: var(--line) }
 .graph-controls { display: flex; gap: 10px; align-items: center; justify-content: space-between }
 .graph-controls .demo-playback { margin: 0 }
 #stage-explanation { margin: 18px 0 0; font-size: 15px; min-height: 3.5em; max-width: 100% }
-#revision-graph .operation-region.forward.cached rect { fill: #f5f2ee; stroke: #bfb5ae }
+#revision-graph .edge-label { fill: #5e665c; stroke: #fff }
+#revision-graph .edge-label.cut { opacity: 1 }
+#revision-graph .edge-label.operation-forward { fill: #925019 }
+#revision-graph .edge-label.operation-backward { fill: #806216 }
+#revision-graph .node-true .single-value { fill: var(--green) }
+#revision-graph .node-false .single-value { fill: var(--wine) }
+#revision-graph .operation-region.forward.cached rect { fill: #f6f6f7; stroke: #b5b7bf }
 #revision-graph .operation-region.forward.cached .region-label { fill: var(--muted) }
 
 /* Accuracy conditional on a value staying fixed or changing. */
@@ -182,7 +204,7 @@ html { scroll-padding-top: 24px }
   table-layout: fixed;
   font-variant-numeric: tabular-nums;
 }
-.accuracy caption { text-align: left; font: 400 20px/1.4 var(--serif); margin: 8px 0 }
+.accuracy caption { text-align: left; font: 400 20px/1.4 var(--serif); margin: 8px 0 12px }
 .accuracy th, .accuracy td { padding: 12px 16px; border-color: var(--line) }
 .accuracy th:first-child { width: 20%; padding-left: 0 }
 .accuracy th:last-child, .accuracy td:last-child { padding-right: 0 }
@@ -194,13 +216,19 @@ html { scroll-padding-top: 24px }
 .accuracy td span::before {
   content: "";
   height: 10px;
-  background: linear-gradient(to right, currentColor var(--score), #e9e4de var(--score));
-  border-radius: 2px;
+  background: linear-gradient(to right, currentColor var(--score), #ececef var(--score));
 }
+
+/* Graph and theory counts from the paper inputs. */
 .resources { padding-bottom: 0 }
-.resources .dataset-statistics { margin: 22px 0 0 }
-.resources summary { cursor: pointer; color: var(--green); font-weight: 600 }
-.resources details p { margin: 10px 0 16px; font-size: 15px }
+.resources .paper-links { margin-top: 20px }
+.splits { margin-top: 22px; color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums }
+.splits th, .splits td { padding: 9px 0; border-color: var(--line); text-align: right }
+.splits th { font-weight: 500 }
+.splits th:first-child { text-align: left; width: 40% }
+.splits thead th { color: var(--muted); font-size: 13px }
+.splits tfoot th, .splits tfoot td { border-top: 1px solid var(--rule); font-weight: 650 }
+.site-copyright { color: #686974; margin-top: 12px; border-top: 1px solid var(--line) }
 
 @media (max-width: 860px) {
   .history-example { grid-template-columns: 1fr; gap: 18px }
@@ -211,15 +239,18 @@ html { scroll-padding-top: 24px }
   .home-brand { letter-spacing: -2.5px }
   .home-hero { padding: 18px 0 22px }
   .home-hero .lead, .story { font-size: 15px }
-  .choice { font-size: 12px }
-  .choice label { padding: 8px 11px }
-  .choice legend { padding: 0 9px 0 6px }
+  .paper-links { column-gap: 16px; font-size: 12px }
+  .choice { font-size: 13px }
+  .choice label + label { margin-left: 15px }
+  .choice legend { padding-right: 16px; font-size: 17px }
   .histories { font-size: 12px; margin-top: 10px }
   .histories th:first-child { width: 13% }
   .histories thead th { font-size: 11px }
   .histories td span { padding: 6px 3px }
   .histories td + td::before { display: none }
-  .histories tbody th { font-size: 17px }
+  .histories tbody th { font-size: 14px }
+  .histories strong { flex-direction: column; align-items: center; gap: 3px }
+  .histories strong var { font-size: 16px }
   .story .history-explanation { min-height: 4.8em }
   .graph-controls .choice legend { position: absolute; clip-path: inset(50%) }
   .graph-controls #play-process { font-size: 12px; padding: 6px 10px; min-width: 76px }
@@ -229,7 +260,10 @@ html { scroll-padding-top: 24px }
   #revision-graph .node-name { font-size: 26px }
   #revision-graph .edge-label { font-size: 20px }
   #stage-explanation { font-size: 14px }
-  .accuracy { font-size: 12px }
+  .accuracy, .splits { font-size: 12px }
+  .splits thead th { font-size: 11px }
+  .splits th:first-child { width: auto }
+  .resources .paper-links { justify-content: flex-start }
   .accuracy th, .accuracy td { padding: 10px 5px }
   .accuracy th:first-child { width: 32% }
   .accuracy thead th { font-size: 11px }
@@ -237,9 +271,9 @@ html { scroll-padding-top: 24px }
   .accuracy td span::before { width: 100%; height: 7px }
 }
 @media (max-width: 374px) {
-  .paper-links { column-gap: 14px; font-size: 12px }
+  .home-paper .paper-links { display: grid; grid-template-columns: auto auto; column-gap: 24px }
   .histories { font-size: 11px }
   .histories thead th { font-size: 10px }
   .histories td span { padding-inline: 1px }
-  .accuracy { font-size: 11px }
+  .accuracy, .splits { font-size: 11px }
 }

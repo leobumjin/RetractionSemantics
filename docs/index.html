@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="How much can one retraction change? Explore how the order of evidence and the rules for withdrawing it shape which beliefs survive, and how well language models predict the changes.">
   <title>SymRet · Symbolic Retraction</title>
-  <link rel="stylesheet" href="styles.css?v=20">
-  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="icon" href="assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="home.css?v=4">
 </head>
 <body>
 <main>
   <header class="home-hero">
     <h1 class="home-brand-row">
       <span class="home-brand">SymRet</span>
-      <span class="brand-logo hero-brand-logo"><img src="assets/logo.webp" alt="" width="1254" height="1254" decoding="async"></span>
+      <span class="brand-logo hero-brand-logo"><img src="assets/logo.webp" alt="" width="1254" height="1254" decoding="sync" fetchpriority="high"></span>
     </h1>
     <p class="research-question">How much can one retraction change?</p>
     <p class="lead">Two reasoning systems can agree on every belief. Withdraw the same piece of evidence from both, and they can reach opposite conclusions.</p>
@@ -28,7 +29,8 @@
       <div class="paper-links">
         <a href="https://openreview.net/forum?id=o1Y4xIlOo3">OpenReview <span aria-hidden="true">↗</span></a>
         <a href="#results">Results <span aria-hidden="true">↓</span></a>
-        <a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027">Code &amp; data <span aria-hidden="true">↗</span></a>
+        <a href="#resources">Paper data <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027">Code <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -36,7 +38,7 @@
   <section class="story history-example" id="history" aria-labelledby="history-title">
     <div class="story-intro">
       <h2 id="history-title">Why does history matter?</h2>
-      <p>Can Mina enter the lab? The lab follows the most recent valid instruction. A day pass lets her in under either history. Only the order of the earlier instructions differs.</p>
+      <p>Let <var>p</var> mean “Mina may enter the lab.” The most recent valid instruction determines whether <var>p</var> holds. Both histories end with a day pass, but the earlier instructions come in opposite orders.</p>
     </div>
     <div class="history-figure">
       <fieldset class="choice">
@@ -50,24 +52,24 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row">A</th>
+            <th scope="row"><var>H</var><sub>A</sub></th>
             <td><span>Approval</span></td>
             <td><span>Restriction</span></td>
             <td><span>Day pass</span></td>
-            <td><strong class="with-pass">Allowed</strong><strong class="no-pass denied">Denied</strong></td>
+            <td><strong class="with-pass"><var>p</var> Allowed</strong><strong class="no-pass denied"><var>¬p</var> Denied</strong></td>
           </tr>
           <tr>
-            <th scope="row">B</th>
+            <th scope="row"><var>H</var><sub>B</sub></th>
             <td><span>Restriction</span></td>
             <td><span>Approval</span></td>
             <td><span>Day pass</span></td>
-            <td><strong>Allowed</strong></td>
+            <td><strong><var>p</var> Allowed</strong></td>
           </tr>
         </tbody>
       </table>
       <p class="history-explanation" aria-live="polite">
-        <span class="with-pass">The day pass came last in both histories, so both allow entry. Withdraw the pass to see which earlier instruction takes effect.</span>
-        <span class="no-pass">Once the pass is withdrawn, the restriction is the latest instruction in A, so Mina cannot enter. In B, the approval came later, so she can still enter.</span>
+        <span class="with-pass">The day pass grants access in both histories. Withdraw it to see which earlier instruction takes effect.</span>
+        <span class="no-pass">With the pass withdrawn, the restriction takes effect in A. In B, the approval came later, so Mina can still enter.</span>
       </p>
     </div>
   </section>
@@ -118,18 +120,27 @@
   </section>
 
   <section class="story resources" id="resources" aria-labelledby="resources-title">
-    <h2 id="resources-title">Explore the study</h2>
-    <p><a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027">Reproduce the experiments</a> or inspect the <a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027/inputs">paper inputs</a> for the synthetic, ProofWriter and BoardGameQA tasks.</p>
-    <details class="dataset-statistics">
-      <summary>SymRet v1 · Development dataset</summary>
-      <p>This separate collection illustrates the <a href="rules/">rules</a> and <a href="tasks/">tasks</a> with a <a href="v1/#graph-explorer">graph explorer</a>.</p>
-      <div class="statistics-scroll" role="region" aria-label="Dataset versions" tabindex="0">
-        <table>
-          <thead><tr><th scope="col">Version</th><th scope="col">Width</th><th scope="col">Depth</th><th scope="col">Support</th><th scope="col">Backward-RHP</th><th scope="col">Forward-RHP</th><th scope="col">Graphs</th><th scope="col">Questions</th></tr></thead>
-          <tbody><tr><th scope="row"><a href="v1/">v1</a></th><td>5</td><td>6</td><td>1–2</td><td>None</td><td>None</td><td><a href="v1/#graph-explorer">50</a></td><td>3,252</td></tr></tbody>
-        </table>
-      </div>
-    </details>
+    <h2 id="resources-title">Paper data and reproduction</h2>
+    <p>We tested retraction on <strong>1,735 graphs and theories</strong> from three sources. The symbolic and English versions of each synthetic graph share the same rules, interventions and answers.</p>
+    <table class="splits" aria-label="Graphs and theories in the paper experiments by source and split">
+      <thead>
+        <tr><th scope="col">Source</th><th scope="col">Train</th><th scope="col">Validation</th><th scope="col">Test</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Synthetic</th><td>100</td><td>100</td><td>500</td></tr>
+        <tr><th scope="row">ProofWriter</th><td>100</td><td>87</td><td>944</td></tr>
+        <tr><th scope="row">BoardGameQA</th><td>84</td><td>70</td><td>291</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><th scope="row">Total</th><td>284</td><td>257</td><td>1,735</td></tr>
+      </tfoot>
+    </table>
+    <p class="figure-note">Each graph or theory counts once across representations. The separate history experiment uses 100 validation and 1,000 test graphs, each with two support orders and a same-answer control.</p>
+    <div class="paper-links">
+      <a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027/inputs">Paper inputs <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/leobumjin/SymRet-Dataset/blob/main/experiments/iclr2027/README.md">Reproduction guide <span aria-hidden="true">↗</span></a>
+      <a href="https://github.com/leobumjin/SymRet-Dataset/tree/main/experiments/iclr2027/reference">Reported results <span aria-hidden="true">↗</span></a>
+    </div>
   </section>
 </main>
 <footer class="site-copyright">© 2026 Bumjin Park. All rights reserved.</footer>
