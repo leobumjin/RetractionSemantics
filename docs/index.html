@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/logo.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css?v=24">
   <link rel="stylesheet" href="home.css?v=7">
-  <link rel="stylesheet" href="motion.css?v=1">
+  <link rel="stylesheet" href="motion.css?v=2">
   <script defer src="motion.js?v=1"></script>
 </head>
 <body>
@@ -55,18 +55,18 @@
       <div class="branches">
         <figure>
           <svg viewBox="0 0 280 176" role="img" aria-label="East Library returns to Closed after the noon notice is withdrawn.">
-            <use href="assets/library.svg#east"/>
-            <g class="first"><use href="assets/library.svg#open"/></g>
-            <g class="notice"><use href="assets/library.svg#notice"/></g>
+            <use href="assets/library.svg?v=2#east"/>
+            <g class="first"><use href="assets/library.svg?v=2#open"/></g>
+            <g class="notice"><use href="assets/library.svg?v=2#notice"/></g>
           </svg>
           <figcaption><b class="open">Open</b> <span>→</span> <strong class="closed">Closed</strong> <span>→</span> <s>Open</s></figcaption>
         </figure>
         <figure>
           <svg viewBox="0 0 280 176" role="img" aria-label="West Library remains Open after the noon notice is withdrawn.">
-            <use href="assets/library.svg#west"/>
+            <use href="assets/library.svg?v=2#west"/>
             <path class="hour" d="M140 30V24" stroke="#843c53" stroke-width="2.4" stroke-linecap="round"/>
-            <g class="first"><use href="assets/library.svg#closed"/></g>
-            <g class="notice"><use href="assets/library.svg#notice"/></g>
+            <g class="first"><use href="assets/library.svg?v=2#closed"/></g>
+            <g class="notice"><use href="assets/library.svg?v=2#notice"/></g>
           </svg>
           <figcaption><b class="closed">Closed</b> <span>→</span> <strong class="open">Open</strong> <span>→</span> <s>Open</s></figcaption>
         </figure>
@@ -75,50 +75,73 @@
   </section>
 
   <section class="story" id="procedures" aria-labelledby="procedures-title">
-    <h2 id="procedures-title">Why do Edit and Rebuild disagree?</h2>
-    <p>A third library has only the noon notice. Visitors can borrow books if the library is open. Once the notice is gone, can we still conclude that borrowing is allowed?</p>
+    <h2 id="procedures-title">Why can Edit and Rebuild disagree?</h2>
+    <p>Both procedures begin with the same stored beliefs. <strong>Edit</strong> rechecks only the beliefs affected by a change. <strong>Rebuild</strong> starts reasoning again from the base facts and keeps any answers it never revisits.</p>
+    <p>It’s Monday. A library posts “Open on Mondays.” Visitors can borrow books if the library is open. What happens when the library takes down its only notice?</p>
     <div class="comparison" data-motion>
       <div class="scene-time" aria-hidden="true">
-        <span class="before">Noon · The library is open</span>
-        <span class="after">1 pm · The only notice is withdrawn</span>
+        <span class="before">Noon · Both infer that borrowing is allowed</span>
+        <span class="after">1 pm · “Open on Mondays” is withdrawn</span>
       </div>
       <div class="outcomes">
         <div class="edit">
           <h3>Edit</h3>
-          <svg viewBox="0 0 366 128" role="img" aria-label="Edit follows the change from the library to the book. Both opening status and borrowing become unknown.">
-            <g transform="translate(0 9) scale(.58)">
-              <use href="assets/library.svg#branch" width="280" height="176"/>
-              <g class="notice"><use href="assets/library.svg#posted" width="280" height="176"/></g>
-            </g>
-            <path class="link" d="M166 66H224M214 56L224 66L214 76"/>
-            <circle class="signal" cx="166" cy="66" r="6"/>
-            <use href="assets/library.svg#book" x="228" y="10" width="128" height="96"/>
-            <g transform="translate(302 65)">
-              <use class="revised" href="assets/library.svg#unknown" width="58" height="58"/>
-              <use class="original" href="assets/library.svg#allowed" width="58" height="58"/>
-            </g>
-          </svg>
+          <p class="method">Update locally</p>
+          <div class="trace">
+            <span class="origin" aria-hidden="true">Start</span>
+            <svg viewBox="0 0 448 124" role="img" aria-label="Edit starts at the library. Its opening status is unknown, so Edit rechecks borrowing.">
+              <use href="assets/library.svg?v=2#monday" x="10" y="14" width="92" height="92"/>
+              <path class="link hours" d="M107 63H149M140 54L149 63L140 72"/>
+              <g class="stop">
+                <circle cx="127" cy="63" r="14" fill="white"/>
+                <path d="M120 56L134 70M134 56L120 70"/>
+              </g>
+              <g transform="translate(149 11) scale(.536)">
+                <use href="assets/library.svg?v=2#branch" width="280" height="176"/>
+                <g class="notice"><use href="assets/library.svg?v=2#posted" width="280" height="176"/></g>
+              </g>
+              <path class="link borrowing" d="M299 63H343M334 54L343 63L334 72"/>
+              <circle class="signal" cx="299" cy="63" r="6"/>
+              <use href="assets/library.svg?v=2#book" x="341" y="19" width="102" height="78"/>
+              <g transform="translate(392 67)">
+                <use class="revised" href="assets/library.svg?v=2#unknown" width="52" height="52"/>
+                <use class="original" href="assets/library.svg?v=2#allowed" width="52" height="52"/>
+              </g>
+            </svg>
+          </div>
           <p class="answer"><span class="original" aria-hidden="true">Allowed</span><strong class="revised unknown">Unknown</strong></p>
-          <p>Edit checks what depended on the notice. Without evidence that the library is open, it can no longer tell whether borrowing is allowed.</p>
+          <ol>
+            <li>Recheck “The library is open.” Its only support is gone, so its status is unknown.</li>
+            <li>Follow the link to borrowing. It depends on the library being open, so it becomes unknown too.</li>
+          </ol>
         </div>
         <div class="rebuild">
           <h3>Rebuild</h3>
-          <svg viewBox="0 0 366 128" role="img" aria-label="Rebuild finds no notice and never revisits the book. The library’s status becomes unknown, but the stored borrowing answer stays Allowed.">
-            <g transform="translate(0 9) scale(.58)">
-              <use href="assets/library.svg#branch" width="280" height="176"/>
-              <g class="notice"><use href="assets/library.svg#posted" width="280" height="176"/></g>
-            </g>
-            <path class="link" d="M166 66H224M214 56L224 66L214 76"/>
-            <circle class="signal" cx="166" cy="66" r="6"/>
-            <g class="stop">
-              <circle cx="194" cy="66" r="15" fill="white"/>
-              <path d="M187 59L201 73M201 59L187 73"/>
-            </g>
-            <use href="assets/library.svg#book" x="228" y="10" width="128" height="96"/>
-            <use href="assets/library.svg#allowed" x="302" y="65" width="58" height="58"/>
-          </svg>
+          <p class="method">Restart from the base facts</p>
+          <div class="trace">
+            <span class="origin" aria-hidden="true">Start</span>
+            <svg viewBox="0 0 448 124" role="img" aria-label="Rebuild starts again at Monday. The missing notice breaks the path to the library, so Rebuild never rechecks borrowing.">
+              <use href="assets/library.svg?v=2#monday" x="10" y="14" width="92" height="92"/>
+              <path class="link hours" d="M107 63H149M140 54L149 63L140 72"/>
+              <g class="stop">
+                <circle cx="127" cy="63" r="14" fill="white"/>
+                <path d="M120 56L134 70M134 56L120 70"/>
+              </g>
+              <g transform="translate(149 11) scale(.536)">
+                <use href="assets/library.svg?v=2#branch" width="280" height="176"/>
+                <g class="notice"><use href="assets/library.svg?v=2#posted" width="280" height="176"/></g>
+              </g>
+              <path class="link borrowing" d="M299 63H343M334 54L343 63L334 72"/>
+              <circle class="signal" cx="107" cy="63" r="6"/>
+              <use href="assets/library.svg?v=2#book" x="341" y="19" width="102" height="78"/>
+              <use href="assets/library.svg?v=2#allowed" x="392" y="67" width="52" height="52"/>
+            </svg>
+          </div>
           <p class="answer"><span class="original" aria-hidden="true">Allowed</span><span class="revised"><strong class="open">Allowed</strong> (stored)</span></p>
-          <p>Rebuild starts from the remaining facts. None leads back to the borrowing rule, so it keeps the answer it stored at noon.</p>
+          <ol>
+            <li>Start with “It’s Monday.” Without the notice, that fact alone can’t tell us if the library is open.</li>
+            <li>The reasoning stops here. Rebuild never rechecks borrowing, so it keeps the answer from noon.</li>
+          </ol>
         </div>
       </div>
     </div>

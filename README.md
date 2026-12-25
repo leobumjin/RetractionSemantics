@@ -46,18 +46,24 @@ Their earlier notices came in opposite orders.
   </picture>
 </p>
 
-Even with the same history, the [update procedure](https://leobumjin.github.io/RetractionSemantics/#procedures)
-matters. **Edit** follows the dependencies affected by the withdrawal.
-**Rebuild** restarts from the base facts and retains stored values at nodes
-it never revisits. We score each procedure against its own symbolic reference.
+The [two procedures](https://leobumjin.github.io/RetractionSemantics/#procedures)
+start with the same stored beliefs. When a library withdraws its “Open on
+Mondays” notice, which beliefs should each procedure check?
+
+- **Edit updates locally.** It starts with the library’s opening status and
+  follows the dependency to borrowing. Both become unknown.
+- **Rebuild reasons again from the base facts.** It’s still Monday, but
+  without the notice that fact no longer establishes that the library is open.
+  Rebuild never reaches the borrowing rule, so it keeps the answer from noon.
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/edit-rebuild.png">
-    <img src="assets/edit-rebuild.gif" width="860" alt="When the only notice is withdrawn, Edit changes borrowing to Unknown. Rebuild keeps its stored answer, Allowed.">
+    <img src="assets/edit-rebuild.gif" width="940" alt="Edit starts at the library and changes borrowing to Unknown. Rebuild starts at Monday and keeps the stored answer, Allowed.">
   </picture>
 </p>
 
+We score each procedure against its own symbolic reference.
 Across the four models, forward retraction under Edit yielded **36–85%**
 accuracy on true or false beliefs that should stay fixed and **2–8%**
 on beliefs that should change. See the [reported results](experiments/iclr2027/reference/main.csv).

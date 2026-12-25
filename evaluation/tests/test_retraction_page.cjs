@@ -22,7 +22,7 @@ test('withdrawing the same notice reveals the last remaining notice in each hist
     assert.ok(caption.includes(`<s>${withdrawn}</s>`));
     assert.ok(figure.includes(`#${first.toLowerCase()}"`));
     assert.ok(figure.includes('#notice"'));
-    const branch = figure.match(/library\.svg#(east|west)"/)[1];
+    const branch = figure.match(/library\.svg(?:\?v=\d+)?#(east|west)"/)[1];
     const base = read('assets/library.svg').split(`<symbol id="${branch}"`)[1].split('</symbol>')[0];
     assert.ok(base.includes(`href="#${second.toLowerCase()}"`));
     return [branch, first, second, withdrawn];
@@ -46,9 +46,23 @@ test('both procedures start with Allowed and show their final answers without in
   assert.doesNotMatch(home, /process\.js/);
 });
 
+test('the same Monday rule is cut but the two procedures start at different beliefs', () => {
+  const comparison = example('procedures');
+  const cases = [...comparison.matchAll(/<h3>(\w+)<\/h3>([\s\S]*?)<\/ol>/g)];
+  assert.deepEqual(cases.map(([, method, body]) => {
+    assert.match(body, /#monday"[\s\S]*?class="stop"[\s\S]*?#branch"[\s\S]*?#book"/);
+    assert.equal((body.match(/<li>/g) || []).length, 2);
+    const position = name => Number(body.match(new RegExp(`#${name}" x="(\\d+)"`))[1]);
+    const library = Number(body.match(/translate\((\d+) /)[1]);
+    const start = Number(body.match(/class="signal" cx="(\d+)"/)[1]);
+    assert.ok(position('monday') < start && start < position('book'));
+    return [method, start < library ? 'Monday' : 'library'];
+  }), [['Edit', 'library'], ['Rebuild', 'Monday']]);
+});
+
 test('all illustrations resolve and playback respects reduced motion', () => {
   const sprite = read('assets/library.svg');
-  for (const [, id] of (home + sprite).matchAll(/href="(?:assets\/library\.svg)?#([\w-]+)"/g)) {
+  for (const [, id] of (home + sprite).matchAll(/href="(?:assets\/library\.svg(?:\?v=\d+)?)?#([\w-]+)"/g)) {
     assert.ok((home + sprite).includes(`id="${id}"`), `Missing #${id}`);
   }
   const css = read('motion.css');

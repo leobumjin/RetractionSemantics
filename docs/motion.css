@@ -41,16 +41,62 @@
 .branches b { font-weight: 400 }
 .answer .original { color: var(--green) }
 
-.comparison { margin-top: 26px }
+#procedures > p + p { margin-top: 14px }
+.comparison { margin-top: 22px }
 .outcomes { margin-top: 20px }
-.outcomes > div { padding-inline: clamp(14px, 3vw, 38px) }
+.outcomes > div { padding-inline: clamp(12px, 2.4vw, 28px) }
 .outcomes > div + div { border-left: 1px solid var(--line) }
 .outcomes h3 { margin: 0; font: 400 25px/1.25 var(--serif) }
-.outcomes svg { max-width: 366px; margin: 8px auto }
+/* The first column starts at the affected belief, the second at the base fact.
+   Keep the pointer aligned with the branch (224/448) or calendar (56/448). */
+.outcomes .method { margin-top: 2px; color: var(--muted); font: italic 18px/1.35 var(--serif) }
+.trace { max-width: 448px; margin: 12px auto 0; position: relative; padding-top: 24px }
+.origin {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--wine);
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+.rebuild .origin { left: 12.5% }
+.origin::after {
+  content: "";
+  display: block;
+  width: 0;
+  margin: 3px auto 0;
+  border: 5px solid transparent;
+  border-top: 6px solid;
+}
 .outcomes .answer { display: grid; font-size: 17px }
 .answer > * { grid-area: 1 / 1 }
 .answer .original { font-weight: bold }
-.outcomes .answer + p { margin: 8px auto 0; max-width: 38ch; font-size: 15px; color: var(--muted); line-height: 1.65 }
+.outcomes ol {
+  margin: 13px auto 0;
+  padding-left: 1.6em;
+  max-width: 43ch;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+  text-align: left;
+  text-wrap: pretty;
+}
+.outcomes li { padding-left: .25em }
+.outcomes li + li { margin-top: .6em }
+.outcomes li::marker { color: var(--wine); font: bold 1em var(--serif) }
+/* Let wrapped text in either column set the height of each matching step. */
+@supports (grid-template-rows: subgrid) {
+  .outcomes > div, .outcomes ol {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 6;
+  }
+  .outcomes ol { grid-row: span 2; width: 100% }
+  .outcomes .method { align-self: center }
+  .trace { width: 100% }
+}
 .link, .stop path {
   fill: none;
   stroke: var(--path, var(--wine));
@@ -58,7 +104,8 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.rebuild .link { --path: #9198a2 }
+.hours, .rebuild .borrowing { --path: #9198a2 }
+.rebuild .borrowing { stroke-dasharray: 5 7 }
 .signal { fill: var(--wine); stroke: white; stroke-width: 2 }
 .first, .second, .before, .notice, .original, .signal { opacity: 0 }
 
@@ -70,7 +117,13 @@
   .outcomes > div + div { padding: 0 0 0 10px }
   .outcomes h3 { font-size: 22px }
   .outcomes .answer { font-size: 14px }
-  .outcomes .answer + p { font-size: 13px; text-align: left; line-height: 1.55 }
+  .outcomes .method { min-height: 2.7em; font-size: 15px; text-wrap: balance }
+  .comparison .scene-time { font-size: clamp(11px, 3.2vw, 13px) }
+  .trace { margin-top: 7px; padding-top: 21px }
+  .origin { font-size: 11px }
+  .origin::after { margin-top: 1px; border-width: 4px }
+  .outcomes ol { font-size: 13px; padding-left: 1.25em; line-height: 1.5 }
+  .outcomes li { padding-left: 0 }
 }
 
 /* The two branches advance together. Both start the afternoon with the same
@@ -91,6 +144,8 @@
   .is-playing .branches s { animation: withdraw var(--timing) }
   .is-playing .branches s::after { animation: strike var(--timing) }
 
+  .comparison.is-playing .origin { animation: mark-start var(--timing) }
+  .comparison.is-playing .rebuild .borrowing { animation: skipped var(--timing), lose-support var(--timing) }
   .comparison.is-playing .before { animation: noon var(--timing) }
   .comparison.is-playing .after { animation: one-pm var(--timing) }
   .comparison.is-playing .notice { animation: lift-sign var(--timing) }
@@ -100,7 +155,7 @@
   .is-playing .stop { animation: stop var(--timing) }
   .is-playing .original { animation: previous-answer var(--timing) }
   .is-playing .revised { animation: final-answer var(--timing) }
-  .is-playing svg .revised { transform-origin: 29px 29px; animation-name: stamp }
+  .is-playing svg .revised { transform-origin: 26px 26px; animation-name: stamp }
 }
 
 @keyframes hour {
@@ -139,33 +194,38 @@
 }
 @keyframes strike { 0%, 69% { transform: scaleX(0) } 78%, 100% { transform: scaleX(1) } }
 
-/* After retraction Edit reaches the book. Rebuild never revisits it. */
-@keyframes noon { 0%, 35% { opacity: 1 } 40%, 100% { opacity: 0 } }
-@keyframes one-pm { 0%, 40% { opacity: 0 } 45%, 100% { opacity: 1 } }
+/* Withdraw the same notice, mark both starting points, then follow the two paths. */
+@keyframes noon { 0%, 25% { opacity: 1 } 30%, 100% { opacity: 0 } }
+@keyframes one-pm { 0%, 30% { opacity: 0 } 35%, 100% { opacity: 1 } }
 @keyframes lift-sign {
-  0%, 40% { opacity: 1; transform: none }
-  44% { opacity: 1; transform: translateY(3px) rotate(2deg) }
-  52% { opacity: 1; transform: translate(9px, -55px) rotate(-7deg) }
-  59%, 100% { opacity: 0; transform: translate(18px, -102px) rotate(-10deg) }
+  0%, 30% { opacity: 1; transform: none }
+  34% { opacity: 1; transform: translateY(3px) rotate(2deg) }
+  42% { opacity: 1; transform: translate(9px, -55px) rotate(-7deg) }
+  49%, 100% { opacity: 0; transform: translate(18px, -102px) rotate(-10deg) }
 }
-@keyframes lose-support { 0%, 54% { stroke: var(--green) } 66%, 100% { stroke: var(--path, var(--wine)) } }
+@keyframes stop { 0%, 34% { opacity: 0 } 42%, 100% { opacity: 1 } }
+@keyframes mark-start {
+  0%, 44% { opacity: 0; transform: translate(-50%, -7px) }
+  52%, 100% { opacity: 1; transform: translate(-50%, 0) }
+}
+@keyframes lose-support { 0%, 34% { stroke: var(--green) } 46%, 100% { stroke: var(--path, var(--wine)) } }
+@keyframes skipped { 0%, 34% { stroke-dasharray: 12 0 } 46%, 100% { stroke-dasharray: 5 7 } }
 @keyframes follow {
-  0%, 54% { opacity: 0; transform: translateX(0) }
-  57% { opacity: 1 }
-  73% { opacity: 1; transform: translateX(58px) }
-  76%, 100% { opacity: 0; transform: translateX(62px) }
+  0%, 55% { opacity: 0; transform: translateX(0) }
+  60% { opacity: 1 }
+  76% { opacity: 1; transform: translateX(44px) }
+  79%, 100% { opacity: 0; transform: translateX(48px) }
 }
 @keyframes break-off {
-  0%, 54% { opacity: 0; transform: translateX(0) }
-  57% { opacity: 1 }
-  62% { opacity: 1; transform: translateX(24px) }
-  66%, 100% { opacity: 0; transform: translateX(26px) }
+  0%, 55% { opacity: 0; transform: translateX(0) }
+  60% { opacity: 1 }
+  67% { opacity: 1; transform: translateX(12px) }
+  73%, 100% { opacity: 0; transform: translateX(12px) }
 }
-@keyframes stop { 0%, 61% { opacity: 0 } 66%, 100% { opacity: 1 } }
-@keyframes previous-answer { 0%, 72% { opacity: 1 } 76%, 100% { opacity: 0 } }
-@keyframes final-answer { 0%, 76% { opacity: 0 } 81%, 100% { opacity: 1 } }
+@keyframes previous-answer { 0%, 75% { opacity: 1 } 79%, 100% { opacity: 0 } }
+@keyframes final-answer { 0%, 79% { opacity: 0 } 84%, 100% { opacity: 1 } }
 @keyframes stamp {
-  0%, 74% { opacity: 0; transform: scale(.75) }
-  79% { opacity: 1; transform: scale(1.1) }
-  84%, 100% { opacity: 1; transform: scale(1) }
+  0%, 77% { opacity: 0; transform: scale(.75) }
+  82% { opacity: 1; transform: scale(1.1) }
+  87%, 100% { opacity: 1; transform: scale(1) }
 }

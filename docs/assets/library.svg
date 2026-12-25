@@ -88,6 +88,21 @@
     <use href="#noon"/>
   </symbol>
 
+  <!-- The weekday is still known when the hours notice is withdrawn. -->
+  <symbol id="monday" viewBox="0 0 96 96">
+    <g stroke="#394451" stroke-linejoin="round" stroke-width="2">
+      <rect x="7" y="16" width="82" height="74" rx="5" fill="#dfe5e8"/>
+      <rect x="4" y="11" width="88" height="74" rx="5" fill="white"/>
+      <path d="M4 32V16Q4 11 9 11H87Q92 11 92 16V32Z" fill="#88415a"/>
+      <g fill="#fff">
+        <rect x="20" y="5" width="7" height="17" rx="3"/>
+        <rect x="69" y="5" width="7" height="17" rx="3"/>
+      </g>
+      <path d="M17 74H79" stroke="#ccd3d9" stroke-width="1.5"/>
+    </g>
+    <text x="48" y="64" text-anchor="middle" font-size="25" font-weight="bold" font-family="Georgia,serif" fill="#26374c">MON</text>
+  </symbol>
+
   <!-- Larger signs keep the paired reasoning diagrams legible on small screens. -->
   <symbol id="branch" viewBox="0 0 280 176">
     <use href="#building"/><use href="#pediment"/>
