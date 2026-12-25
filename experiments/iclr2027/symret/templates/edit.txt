@@ -1,0 +1,2 @@
+Computation method: Full Edit
+Start from the supplied belief state, retaining resolved values and ordered support histories. Temporarily exclude the withdrawal target as a premise source. Perform downstream invalidation and fallback, preserving surviving alternative supports without creating applications or renewing episodes. Then follow the requested cut and CF stages.

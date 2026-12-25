@@ -1,0 +1,9 @@
+model,procedure,cut_0.5,cut_1.0
+qwen4,Edit,0.302,0.331
+qwen4,Rebuild,0.395,0.404
+qwen14,Edit,0.311,0.294
+qwen14,Rebuild,0.319,0.308
+gemma4,Edit,0.056,0.051
+gemma4,Rebuild,0.060,0.049
+gemma12,Edit,0.036,0.037
+gemma12,Rebuild,0.023,0.022

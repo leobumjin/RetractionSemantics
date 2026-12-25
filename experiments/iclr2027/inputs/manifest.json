@@ -1,0 +1,81 @@
+{
+  "schema": "symret-iclr2027-1",
+  "split_seed": 20261108,
+  "source_revision": "cf1b59866e8f6d3fb498ccfe82fe86bbef3fceb2",
+  "manuscript_revision": "3567739ef8d5f7dedf1bcfeee4fabcc9aaeea8e2",
+  "selection_sha256": {
+    "bgqa_train100_topup_v1.json.gz": "c7127e667e1e564aab2fb3d2a1f772de5befa136fc9960977c82390e43ec7a7b",
+    "boardgameqa_context_20k_v1.json.gz": "d75e850594c2690e34fd84df2f458a6c870948a67a58635c8895018999ccd94f",
+    "common_context_40k_v1.json.gz": "b49ce23601bcecc8c0010cbbad7fb7a7bbdec9322802540757ae494c9ee84a1c",
+    "common_train100_v1.json.gz": "f3c53d84aed27c9ba6564e97f5e792190da052a4b915dafd881fae967d2d5139",
+    "history_v2_split.json.gz": "2c856771d25510bcc8cfe3eff43988825e5b7565d3c8c1974f303244adabb30e",
+    "paper_v1_synthetic_test_subset.json.gz": "ae4d99da5100921e09ced4727fbe0f1ed083535fc078d7c146cbb76fc7b706cc"
+  },
+  "sources": {
+    "synthetic": {
+      "file": "synthetic.jsonl.gz",
+      "sha256": "1d62e01daff675ac052577d9fb859815fc7a2d88c5bd7dedcb964c32b873a1ee",
+      "parents": {
+        "train": 100,
+        "validation": 100,
+        "test": 500
+      },
+      "oracle_sha256": "44499cf012104557eaa2499812bab2b24e92a634fd1a2ac99f176366e93f57a4"
+    },
+    "proofwriter": {
+      "file": "proofwriter.jsonl.gz",
+      "sha256": "123677127cb62fad14e6b78ce0f59aefc9421a4b8f357a122a7244d9ec1ae28e",
+      "parents": {
+        "train": 100,
+        "validation": 87,
+        "test": 944
+      },
+      "oracle_sha256": "53530c55a20d05a759361c1c073529bd63ae905c645ad50bdcb2b9c28af54d1f"
+    },
+    "boardgameqa": {
+      "file": "boardgameqa.jsonl.gz",
+      "sha256": "d4ae401fc524c59449f6c92911b7c460af62fea21a674ad9b03ca6dd6a77a137",
+      "parents": {
+        "train": 84,
+        "validation": 70,
+        "test": 291
+      },
+      "oracle_sha256": "c70e4c9d37e10bc32ad8c95a5a04866be7073cb6fe00d4c60173f3ab188225ca"
+    }
+  },
+  "history": {
+    "file": "history.json.gz",
+    "sha256": "2c856771d25510bcc8cfe3eff43988825e5b7565d3c8c1974f303244adabb30e",
+    "counts": {
+      "history_pair/validation": {
+        "parents": 100,
+        "cases": 200,
+        "families": {
+          "chain": 32,
+          "diamond": 45,
+          "fanout": 23
+        }
+      },
+      "history_pair/test": {
+        "parents": 1000,
+        "cases": 2000,
+        "families": {
+          "fanout": 349,
+          "diamond": 502,
+          "chain": 149
+        }
+      }
+    },
+    "oracle_sha256": "f19192823a434156f32a4f78ba08a4cc1133973bb4d4df27fff3bdee368ff922"
+  },
+  "training_sha256": {
+    "sft": {
+      "cached_rebuild": "9c7521d53b7c6c88562a9612b254dc4458cd3b0e1a9e35aec29eae9fe0806305",
+      "edit": "b1e335f92404d258dc4bbd417d12061b045d1a9c08531c834834d9bd339a5903"
+    },
+    "grpo": {
+      "cached_rebuild": "44dcde73a1168b6d17c0467d4905f80f8bf98462e151c6e7f7821731c123b764",
+      "edit": "8c5502ce73c182f5b1a7e03bed3b2e6254e86b9d41680ca3f4806f9206902667"
+    }
+  }
+}

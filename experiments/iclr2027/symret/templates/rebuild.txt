@@ -1,0 +1,2 @@
+Computation method: Cached Rebuild
+Retain the cache. Hold the target U, then visit Base/source nodes and target in supplied order. Expand applicable outgoing rules only when a node's value changes. Compare with its immediately pre-visit cache; the target compares U with U and never expands. Follow the requested cut and CF stages. This is a local cached policy, not fresh Rebuild.

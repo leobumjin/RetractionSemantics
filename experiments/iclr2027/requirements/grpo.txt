@@ -1,0 +1,14 @@
+-r cpu.txt
+trl[vllm]==1.17.1
+vllm==0.32.0
+torch==2.13.0
+torchvision==0.28.0
+torchaudio==2.11.0
+transformers==5.19.0
+peft==0.21.2
+accelerate==1.15.0
+datasets==5.2.0
+pillow>=12.3
+sentencepiece>=0.2
+protobuf>=5.29.6
+networkx>=3.0

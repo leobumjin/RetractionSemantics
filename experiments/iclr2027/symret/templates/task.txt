@@ -1,0 +1,13 @@
+Determine the queried proposition's value after the specified intervention, following the assigned computation method and the definitions below.
+
+Beliefs and rules
+- Each proposition has a resolved value of T (true), F (false), or U (undetermined).
+- Only a proposition's resolved value can satisfy downstream rule bodies.
+- An available rule applies when every signed body literal matches its premise's resolved value. U satisfies neither polarity.
+
+Histories and maintenance
+- Rule applications are stored as support records with a birth order. A proposition's history may contain multiple records, including conflicting and invalid supports.
+- If no valid support remains, the value is U. A losing support may remain valid and become governing when a higher-priority support is withdrawn.
+- During maintenance, invalidate an application if its rule is unavailable or its signed body no longer matches the resolved premise values. Resolve fallback from surviving valid supports, preserving independent supports.
+- Invalidation-only stages neither create applications nor renew support episodes.
+- Follow the assigned method's scope and stopping condition, and report the query's value at that endpoint.
