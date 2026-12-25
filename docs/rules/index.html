@@ -1,18 +1,196 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Shared rules for activation, support history, retraction and final CF computation in RetractionSemantics."><title>Rule Statement · RetractionSemantics</title><link rel="stylesheet" href="../styles.css?v=24"><link rel="stylesheet" href="rules.css?v=24"></head>
-<body class="version-page rules-page"><nav><a href="../" class="home-link"><span aria-hidden="true">←</span> <span class="wordmark">Retraction<span>Semantics</span></span></a>
-<a class="statement-link" href="../tasks/">Task Statement <span aria-hidden="true">→</span></a></nav><main>
-<section id="rule-statement" class="rule-statement" aria-labelledby="rule-statement-title">
-<h2 id="rule-statement-title">Rule Statement</h2>
-<p class="rule-statement-intro">The system records which rules support each belief. When the latest support disappears, an earlier one can take its place. If none remains, the belief becomes unknown.</p>
-<p class="rule-example-key">T = True · F = False · U = Unknown · Purple border = CF target · Shaded node = focus of the selected stage.<br>The full support graph stays visible. Crossed-out values show the previous state; colored regions separate upstream support, old consequences and new computation.</p><svg width="0" height="0" aria-hidden="true" class="example-defs"><defs><marker id="ex-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="context-stroke"/></marker></defs></svg>
-<p class="rule-group-key"><strong>A</strong> Activation &amp; propagation <span>·</span> <strong>R</strong> Retraction <span>·</span> <strong>C</strong> Counterfactual assignment &amp; computation</p><div class="rule-browser"><div class="rule-selector" role="tablist" aria-label="Select a rule" aria-orientation="vertical"><button type="button" role="tab" id="tab-1" aria-controls="rule-1" aria-selected="false" tabindex="-1"><span>A-1</span> Activation order</button><button type="button" role="tab" id="tab-2" aria-controls="rule-2" aria-selected="false" tabindex="-1"><span>A-2</span> Most recent support wins</button><button type="button" role="tab" id="tab-4" aria-controls="rule-4" aria-selected="false" tabindex="-1"><span>A-3</span> Retraction + History-based Propagation · RHP</button><button type="button" role="tab" id="tab-3" aria-controls="rule-3" aria-selected="false" tabindex="-1"><span>R-1</span> Retraction removes support</button><button type="button" role="tab" id="tab-6" aria-controls="rule-6" aria-selected="false" tabindex="-1"><span>R-2</span> Forward retraction</button><button type="button" role="tab" id="tab-7" aria-controls="rule-7" aria-selected="false" tabindex="-1"><span>R-3</span> Backward retraction</button><button type="button" role="tab" id="tab-5" aria-controls="rule-5" aria-selected="false" tabindex="-1"><span>C-1</span> CF target assignment</button><button type="button" role="tab" id="tab-8" aria-controls="rule-8" aria-selected="false" tabindex="-1"><span>C-2</span> Assign CF and recompute</button></div><ol class="rule-statements"><li id="rule-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0"><h3><span>A-1</span> Activation order</h3><div class="rule-example-layout"><div class="rule-explanation"><p>Rules activate from base facts, following graph dependencies. Applicable rules with lower rule numbers activate first.</p></div><figure class="rule-example clean-example" data-example="1"><div class="example-heading"></div><div class="example-stages" role="group" aria-label="Example stages"></div><div class="example-canvas"></div><div class="example-event" aria-live="polite"></div><figcaption>Illustrative example · select a stage to inspect its state.</figcaption></figure></div></li>
-<li id="rule-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0"><h3><span>A-2</span> Most recent support wins</h3><div class="rule-example-layout"><div class="rule-explanation"><p>The most recently activated valid support determines a node’s truth value. Values assigned by earlier rules remain recorded in its history with their justifications.</p></div><figure class="rule-example clean-example" data-example="2"><div class="example-heading"></div><div class="example-stages" role="group" aria-label="Example stages"></div><div class="example-canvas"></div><div class="example-event" aria-live="polite"></div><figcaption>Illustrative example · select a stage to inspect its state.</figcaption></figure></div></li>
-<li id="rule-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0"><h3><span>A-3</span> Retraction + History-based Propagation · RHP</h3><div class="rule-example-layout"><div class="rule-explanation"><p>RHP (Retraction + History-based Propagation) resolves surviving history with an aggregation rule after retraction, then activates rules from the restored value. The aggregation rule can vary; this example uses Recency. v1 retains history restoration but disables RHP.</p></div><figure class="rule-example clean-example" data-example="4"><div class="example-heading"></div><div class="example-stages" role="group" aria-label="Example stages"></div><div class="example-canvas"></div><div class="example-event" aria-live="polite"></div><figcaption>Illustrative example · select a stage to inspect its state.</figcaption></figure></div><section id="rhp-aggregation" class="rhp-aggregation" aria-labelledby="rhp-aggregation-title"><h4 id="rhp-aggregation-title">History aggregation rules</h4><p>The value restored from history can be determined by different aggregation rules:</p><div class="rhp-aggregation-scroll"><table><thead><tr><th scope="col">Aggregation</th><th scope="col">How a value is selected</th></tr></thead><tbody><tr><th scope="row">Recency</th><td>Select the newest surviving valid support.</td></tr><tr><th scope="row">Majority</th><td>Select the polarity supported by more surviving valid records.</td></tr><tr><th scope="row">Alternative</th><td>Select surviving support for the opposite polarity of the retracted belief, regardless of history order.</td></tr><tr><th scope="row">Weight Recency</th><td>Combine support weights and recency when resolving the surviving history.</td></tr></tbody></table></div><p>These are possible aggregation rules for RHP. v1 uses Recency for restoration and does not perform RHP.</p></section></li>
-<li id="rule-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0"><h3><span>R-1</span> Retraction removes support</h3><div class="rule-example-layout"><div class="rule-explanation"><p>Retracting the current belief removes its governing support. The next most recent valid support becomes active; it may assign the same truth value again. The node becomes U only when no valid support remains. Retracted records remain visible in the audit history but no longer support the belief.</p></div><figure class="rule-example clean-example" data-example="3"><div class="example-heading"></div><div class="example-stages" role="group" aria-label="Example stages"></div><div class="example-canvas"></div><div class="example-event" aria-live="polite"></div><figcaption>Illustrative example · select a stage to inspect its state.</figcaption></figure></div></li>
-<li id="rule-6" role="tabpanel" aria-labelledby="tab-6" tabindex="0"><h3><span>R-2</span> Forward retraction</h3><div class="rule-example-layout"><div class="rule-explanation"><p>After the CF target changes value, retract downstream support that depended on its old value. At each node, restore the newest remaining valid support; if none remains, the value becomes U. Continue downstream as support becomes invalid. Do not activate new rules during this step.</p></div><figure class="rule-example clean-example" data-example="6"><div class="example-heading"></div><div class="example-stages" role="group" aria-label="Example stages"></div><div class="example-canvas"></div><div class="example-event" aria-live="polite"></div><figcaption>Illustrative example · select a stage to inspect its state.</figcaption></figure></div><section id="rule-6-1" class="forward-recompute-note" aria-labelledby="forward-recompute-title"><h4 id="forward-recompute-title">Forward retraction without RHP</h4><p>The propagation described in <a href="#rule-4">Rule A-3</a> is not performed during forward retraction: a changed or restored value does not activate new rules or create new downstream beliefs. Existing support is still checked, invalid support is retracted, and surviving support may restore a value. v1 uses this no-RHP policy; recency restoration remains enabled.</p></section></li>
-<li id="rule-7" role="tabpanel" aria-labelledby="tab-7" tabindex="0"><h3><span>R-3</span> Backward retraction · Cut depth</h3><p class="backward-intro">Backward retraction removes selected upstream support along the CF target’s initial governing support path. Cut depth specifies how far upstream to retract: each additional 0.5 alternates between cutting an edge and retracting a signed belief. Affected nodes resolve from their remaining valid support.</p><div class="rule-example-layout"><figure class="rule-example clean-example" data-example="7"><div class="example-heading"></div><div class="example-stages" role="group" aria-label="Example stages"></div><div class="example-canvas"></div><div class="example-event" aria-live="polite"></div><figcaption>Illustrative example · select a stage to inspect its state.</figcaption></figure><div class="rule-explanation"><dl class="cut-definitions"><div><dt>0.5 · Edge</dt><dd>Disable the incoming rule to the CF target.</dd></div><div><dt>1.0 · Signed belief</dt><dd>Also retract the nearest upstream node’s initial signed belief.</dd></div><div><dt>1.5 · Next edge</dt><dd>Also disable the next upstream rule.</dd></div><div><dt>2.0 · Next signed belief</dt><dd>Also retract the next upstream node’s initial signed belief.</dd></div></dl><p>An edge-only cut leaves its source belief intact. A signed-belief cut disables all incoming rules and base facts supporting the selected polarity; opposite support is preserved. Resolve affected nodes from surviving history and maintain dependent support.</p></div></div><section class="forward-recompute-note" aria-labelledby="backward-recompute-title"><h4 id="backward-recompute-title">RHP after backward retraction</h4><p>These are two alternative policies after a backward cut:</p><p id="rule-7-1"><strong>With RHP.</strong> Perform the propagation in <a href="#rule-4">Rule A-3</a>: a changed or restored value can activate new rules and compute new downstream beliefs.</p><p id="rule-7-2"><strong>Without RHP.</strong> Skip that fresh propagation. Retract invalid support and restore surviving support, but do not activate new rules from the restored value. This is the v1 dataset policy.</p></section></li>
-<li id="rule-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0"><h3><span>C-1</span> CF target assignment</h3><div class="rule-example-layout"><div class="rule-explanation"><p>Add the requested counterfactual value directly to the selected target, without a rule justification. Existing rule support and its history remain recorded. The external CF assignment determines the target’s current value.</p></div><figure class="rule-example clean-example" data-example="5"><div class="example-heading"></div><div class="example-stages" role="group" aria-label="Example stages"></div><div class="example-canvas"></div><div class="example-event" aria-live="polite"></div><figcaption>Illustrative example · select a stage to inspect its state.</figcaption></figure></div></li>
-<li id="rule-8" role="tabpanel" aria-labelledby="tab-8" tabindex="0"><h3><span>C-2</span> Assign CF and recompute</h3><div class="rule-example-layout"><div class="rule-explanation"><p>Use the protected external CF assignment for final computation. Continue downstream only when a node’s truth value changes; restored values from retraction are not separate computation seeds.</p></div><figure class="rule-example clean-example" data-example="8"><div class="example-heading"></div><div class="example-stages" role="group" aria-label="Example stages"></div><div class="example-canvas"></div><div class="example-event" aria-live="polite"></div><figcaption>Illustrative example · select a stage to inspect its state.</figcaption></figure></div></li></ol></div>
-</section>
-</main><script src="rules.js?v=34"></script><script src="../home-navigation.js?v=1"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="How a rule supports a belief, how retraction changes that support, and when a counterfactual can create new conclusions.">
+  <title>Rule Statement · RetractionSemantics</title>
+  <link rel="icon" href="../assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="rules.css?v=45">
+  <link rel="stylesheet" href="../statements.css?v=1">
+</head>
+<body class="rules-page">
+<nav aria-label="Project">
+  <a href="../" class="home-link"><span aria-hidden="true">←</span> <span class="wordmark">Retraction<span>Semantics</span></span></a>
+  <a class="statement-link" href="../tasks/">Task Statement <span aria-hidden="true">→</span></a>
+</nav>
+<main>
+  <section id="rule-statement" aria-labelledby="rule-statement-title">
+    <h1 id="rule-statement-title">Rule Statement</h1>
+    <p class="intro">A belief can have several reasons behind it. The system records each one in order. Take one away, and an earlier reason may still support the belief.</p>
+
+    <section class="lesson" id="library-rules" aria-labelledby="library-title">
+      <div>
+        <h2 id="library-title">When can a rule fire?</h2>
+        <p>It’s Monday. A notice says the library opens on Mondays. Two more rules tell us when visitors may borrow books.</p>
+        <figure class="chain">
+          <svg viewBox="0 0 444 110" role="img" aria-label="P1, Monday, supports P2, library open. The library’s status determines P3, permission to borrow.">
+            <use href="../assets/library.svg?v=2#monday" x="26" y="10" width="90" height="90"/>
+            <g transform="translate(148 8) scale(.53)">
+              <use href="../assets/library.svg?v=2#building"/>
+              <use href="../assets/library.svg?v=2#pediment"/>
+              <text x="140" y="73" text-anchor="middle" font-size="19" font-family="Georgia,serif" fill="#26374c">LIBRARY</text>
+            </g>
+            <use href="../assets/library.svg?v=2#book" x="326" y="13" width="108" height="82"/>
+            <path d="M117 58h32l-7-7m7 7-7 7M295 58h32l-7-7m7 7-7 7" stroke="#7e304a" stroke-width="2" stroke-linejoin="round" fill="none"/>
+          </svg>
+          <figcaption><span><b>P1</b> Monday</span><span><b>P2</b> Library open</span><span><b>P3</b> Borrowing allowed</span></figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="truth-key"><span><b class="true">T</b> True</span><span><b class="false">F</b> False</span><span><b class="unknown">U</b> Unknown</span></p>
+        <table class="logic">
+          <caption>Rules for the library</caption>
+          <tbody>
+            <tr><th scope="row">R1</th><td>P1 = T → P2 = T</td><td>On Mondays, the library opens.</td></tr>
+            <tr><th scope="row">R2</th><td>P2 = T → P3 = T</td><td>When open, it allows borrowing.</td></tr>
+            <tr><th scope="row">R3</th><td>P2 = F → P3 = F</td><td>When closed, it forbids borrowing.</td></tr>
+          </tbody>
+        </table>
+        <p>Every premise must match. If we lose the notice, we no longer know whether the library is open. <strong>Unknown</strong> satisfies neither R2 nor R3.</p>
+        <a class="next-example" href="../tasks/#library-trace">Follow the same example through Edit and Rebuild →</a>
+      </div>
+    </section>
+    <h2 id="reference">Rules by operation</h2>
+    <p class="subhead">Activation records support. Retraction checks which records survive. A counterfactual (CF) then assigns a new value to the target and can trigger fresh inferences.</p>
+    <div class="rule-browser browse">
+      <div class="rule-selector index" role="tablist" aria-label="Rules by operation" aria-orientation="vertical">
+        <button type="button" role="tab" id="tab-1" aria-controls="rule-1" aria-selected="true" tabindex="0"><span>A-1</span> Activation order</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="rule-2" aria-selected="false" tabindex="-1"><span>A-2</span> Most recent support wins</button>
+        <button type="button" role="tab" id="tab-4" aria-controls="rule-4" aria-selected="false" tabindex="-1"><span>A-3</span> History-based propagation</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="rule-3" aria-selected="false" tabindex="-1"><span>R-1</span> Removing support</button>
+        <button type="button" role="tab" id="tab-6" aria-controls="rule-6" aria-selected="false" tabindex="-1"><span>R-2</span> Forward retraction</button>
+        <button type="button" role="tab" id="tab-7" aria-controls="rule-7" aria-selected="false" tabindex="-1"><span>R-3</span> Backward retraction</button>
+        <button type="button" role="tab" id="tab-5" aria-controls="rule-5" aria-selected="false" tabindex="-1"><span>C-1</span> Assign the counterfactual</button>
+        <button type="button" role="tab" id="tab-8" aria-controls="rule-8" aria-selected="false" tabindex="-1"><span>C-2</span> Propagate the new value</button>
+      </div>
+      <ol class="rule-statements">
+        <li id="rule-1" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+          <h3><span>A-1</span> Activation order</h3>
+          <p>A rule applies only when each premise has the value it requires. Start with base facts and follow dependencies. In these examples, when several rules become applicable together, the lower rule number goes first.</p>
+          <figure class="rule-example" data-example="1">
+            <figcaption class="example-heading"></figcaption>
+            <div class="example-stages" role="group" aria-label="Stages for A-1"></div>
+            <div class="example-canvas"></div>
+            <div class="example-event" aria-live="polite"></div>
+          </figure>
+        </li>
+        <li id="rule-2" role="tabpanel" aria-labelledby="tab-2" tabindex="0">
+          <h3><span>A-2</span> Most recent support wins</h3>
+          <p>Under recency, the newest valid record determines the current value. Earlier records keep their original order and justifications. They can become decisive again if a newer record is invalidated.</p>
+          <figure class="rule-example" data-example="2">
+            <figcaption class="example-heading"></figcaption>
+            <div class="example-stages" role="group" aria-label="Stages for A-2"></div>
+            <div class="example-canvas"></div>
+            <div class="example-event" aria-live="polite"></div>
+          </figure>
+          <aside>
+            <h4>When do preferences matter?</h4>
+            <p>Synthetic and ProofWriter use recency. BoardGameQA keeps its rule preferences. A surviving base fact takes precedence. Otherwise, remove supports opposed by a preferred rule. If the remaining supports disagree, the result is U.</p>
+          </aside>
+        </li>
+        <li id="rule-4" role="tabpanel" aria-labelledby="tab-4" tabindex="0">
+          <h3><span>A-3</span> History-based propagation</h3>
+          <p>Retraction + History-based Propagation (RHP) is an optional extension. First resolve the surviving records, then let a restored value trigger new rules. This example uses recency. The paper’s Edit procedure restores values during retraction without this extra propagation.</p>
+          <figure class="rule-example" data-example="4">
+            <figcaption class="example-heading"></figcaption>
+            <div class="example-stages" role="group" aria-label="Stages for A-3"></div>
+            <div class="example-canvas"></div>
+            <div class="example-event" aria-live="polite"></div>
+          </figure>
+          <aside>
+            <h4>Other ways to resolve a history</h4>
+            <p>The explorer illustrates recency. The other rows describe possible alternatives for RHP.</p>
+            <dl class="pairs">
+              <div><dt>Recency</dt><dd>Take the newest valid record.</dd></div>
+              <div><dt>Majority</dt><dd>Take the value with more surviving records.</dd></div>
+              <div><dt>Alternative</dt><dd>Prefer surviving support for the opposite of the retracted value, regardless of order.</dd></div>
+              <div><dt>Weighted recency</dt><dd>Combine the strength of each support with its age.</dd></div>
+            </dl>
+            <p>The <a href="../v1/">development collection</a> restores values by recency with RHP disabled.</p>
+          </aside>
+        </li>
+        <li id="rule-3" role="tabpanel" aria-labelledby="tab-3" tabindex="0">
+          <h3><span>R-1</span> Removing support</h3>
+          <p>A record becomes invalid if its rule is disabled or a premise stops matching. Keep the record in the history and ignore it when resolving the value. An older record can restore the same answer or the opposite one. If none survives, the answer becomes U. During an intervention the target itself stays at U until the counterfactual is assigned.</p>
+          <figure class="rule-example" data-example="3">
+            <figcaption class="example-heading"></figcaption>
+            <div class="example-stages" role="group" aria-label="Stages for R-1"></div>
+            <div class="example-canvas"></div>
+            <div class="example-event" aria-live="polite"></div>
+          </figure>
+        </li>
+        <li id="rule-6" role="tabpanel" aria-labelledby="tab-6" tabindex="0">
+          <h3><span>R-2</span> Forward retraction</h3>
+          <p>Hold the target at U while its former value is withdrawn. Edit checks downstream beliefs, invalidating unsupported records and restoring surviving ones until stable. It creates no new rule applications during this pass.</p>
+          <figure class="rule-example" data-example="6">
+            <figcaption class="example-heading"></figcaption>
+            <div class="example-stages" role="group" aria-label="Stages for R-2"></div>
+            <div class="example-canvas"></div>
+            <div class="example-event" aria-live="polite"></div>
+          </figure>
+          <aside id="rule-6-1">
+            <h4>Which beliefs get checked?</h4>
+            <p><a href="../#procedures">Edit</a> follows the affected dependencies. Cached Rebuild returns to the base facts and the held target. It expands from a base fact only when its value changes. An answer it never revisits stays in memory. Neither procedure treats a missing reason as evidence for the opposite value.</p>
+            <p>Restoring a value under Edit is separate from triggering new rules with <a href="#rule-4">RHP</a>.</p>
+          </aside>
+        </li>
+        <li id="rule-7" role="tabpanel" aria-labelledby="tab-7" tabindex="0">
+          <h3><span>R-3</span> Backward retraction</h3>
+          <p>Apply the supplied cut to the supports selected from the original state. A cut can remove a rule while leaving its premise intact. The paper compares depths 0.5 and 1.0. The longer examples show how the pattern extends upstream.</p>
+          <figure class="rule-example" data-example="7">
+            <figcaption class="example-heading"></figcaption>
+            <div class="example-stages" role="group" aria-label="Stages for R-3"></div>
+            <div class="example-canvas"></div>
+            <div class="example-event" aria-live="polite"></div>
+          </figure>
+          <aside>
+            <h4>How far does the cut reach?</h4>
+            <dl class="pairs">
+              <div><dt>0.5 · Rule</dt><dd>Disable the selected incoming rule or rules supporting the target.</dd></div>
+              <div><dt>1.0 · Premise</dt><dd>Also remove the selected fact records and rules supporting the nearest premise’s original value. Preserve support for the opposite value.</dd></div>
+              <div><dt>1.5 · Rule</dt><dd>In the extended example, also cut the next incoming rule upstream.</dd></div>
+              <div><dt>2.0 · Premise</dt><dd>Also remove support for that next premise’s original value.</dd></div>
+            </dl>
+            <p id="rule-7-2"><strong>Without RHP</strong>, resolve the affected beliefs from surviving support without activating new rules. The paper uses this policy for the backward cut.</p>
+            <p id="rule-7-1"><strong>With RHP</strong>, the optional <a href="#rule-4">history-based propagation</a> step lets a restored value trigger new inferences.</p>
+          </aside>
+        </li>
+        <li id="rule-5" role="tabpanel" aria-labelledby="tab-5" tabindex="0">
+          <h3><span>C-1</span> Assign the counterfactual</h3>
+          <p>After the backward cut, assign the requested counterfactual (CF) directly to the target. This external value takes precedence there. The system keeps the history, including any invalid records. Other beliefs still need to be checked.</p>
+          <figure class="rule-example" data-example="5">
+            <figcaption class="example-heading"></figcaption>
+            <div class="example-stages" role="group" aria-label="Stages for C-1"></div>
+            <div class="example-canvas"></div>
+            <div class="example-event" aria-live="polite"></div>
+          </figure>
+        </li>
+        <li id="rule-8" role="tabpanel" aria-labelledby="tab-8" tabindex="0">
+          <h3><span>C-2</span> Propagate the new value</h3>
+          <p>Start at the protected target. Follow applicable outgoing rules, invalidate unsupported records and add missing applications. Continue from a visited belief only if its value changes. Other values restored during retraction do not start separate passes.</p>
+          <figure class="rule-example" data-example="8">
+            <figcaption class="example-heading"></figcaption>
+            <div class="example-stages" role="group" aria-label="Stages for C-2"></div>
+            <div class="example-canvas"></div>
+            <div class="example-event" aria-live="polite"></div>
+          </figure>
+          <aside>
+            <h4>What does the model report?</h4>
+            <p>The final query reads the stored answers after propagation ends. <a href="../tasks/#library-trace">Compare the two procedures step by step</a>.</p>
+          </aside>
+        </li>
+      </ol>
+    </div>
+    <p class="figure-key">In the diagrams, a purple outline marks the counterfactual target. A crossed value records the earlier state. A dashed link with a cross marks withdrawn support. Shaded regions distinguish upstream support, old conclusions and new inferences.</p>
+  </section>
+</main>
+<footer>
+  <a href="../" class="home-link">← RetractionSemantics</a>
+  <a href="../#procedures">Edit and Rebuild</a>
+  <a href="../tasks/">Task Statement →</a>
+</footer>
+<script src="rules.js?v=45"></script>
+<script src="../home-navigation.js?v=1"></script>
+</body>
+</html>

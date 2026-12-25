@@ -35,7 +35,7 @@
     const t2=computation?data.cf_explore:axis===2?data.premise_explore[cut][showPropagation?'propagation':'base']:showPropagation?data.conclusion_propagation:data.conclusion_explore;
     if(retraction){
       const switcher=html('div',null,visualHeader,'propagation-switch');
-      const button=html('button',showPropagation?'Change To Base Graph (no RHP)':'Change To RHP Graph',switcher);
+      const button=html('button',showPropagation?'Disable RHP':'Enable RHP',switcher);
       button.type='button';button.setAttribute('aria-pressed',String(showPropagation));
       button.addEventListener('click',()=>{if(axis===2)premisePropagation=!premisePropagation;else propagationGraph=!propagationGraph;labelType=null;selected=null;render();});
       if(showPropagation)html('span',axis===2?`RHP: a restored premise activates new rules. ${t2.effects.affected_nodes.length} node labels are affected.`:`RHP: r9999 activates after the existing rules, then propagates through Layers 3–5. ${t2.effects.affected_nodes.length} node labels are affected.`,switcher);
@@ -43,7 +43,7 @@
     html('p',computation?`CF assignment: ${t2.value}. The CF node starts at U after retracting its previous assignment. Other nodes retain their current values.`:retraction?`Base assignment: ${t2.graph.facts.length} / ${data.base_count} nodes. ${axis===2?'Inspect premises upstream of the selected conclusion.':'Inspect conclusions downstream of the cancelled belief.'}`:`Base assignment: ${data.assigned_base_count} / ${data.base_count} nodes. Unassigned base nodes start at U.`,host,'example-base-context');
     if(retraction){
       const stages=html('div',null,host,'retraction-stages');
-      for(const [value,label] of [['before','Before'],['after',axis===2?'Retract premises':'Cancel source & retract conclusions']]){
+      for(const [value,label] of [['before','Before'],['after',axis===2?'Retract premises':'Retract conclusions']]){
         const button=html('button',label,stages);button.type='button';button.setAttribute('aria-pressed',String(retractionStage===value));
         button.addEventListener('click',()=>{retractionStage=value;selected=null;render();});
       }
@@ -110,6 +110,9 @@
       const heading=html('div',null,section,'label-types-heading');html('strong','Label Types',heading);
       const reset=html('button','All nodes',heading);reset.type='button';reset.addEventListener('click',()=>{labelType=null;selected=null;render();});
       const scroll=html('div',null,section,'label-matrix-scroll');
+      scroll.tabIndex=0;
+      scroll.setAttribute('role','region');
+      scroll.setAttribute('aria-label','Node counts by label and condition');
       const table=html('table',null,scroll,'label-matrix');
       if(retraction){
         table.classList.add('conclusion-matrix');
@@ -157,7 +160,7 @@
           button.addEventListener('click',()=>{labelType=labelType?.value===value&&labelType?.key===column.key?null:{value,key:column.key};selected=null;render();});
         });
       }
-      html('p',computation?'Select labels of nodes changed by CF-triggered rules.':retraction?axis===2?'Select a column or label count to highlight premises and recomputation effects.':'Select a column or label count to highlight downstream conclusions.':'All conditions are visible. Select one column to filter the graph; select a U/T/F cell to narrow its label. Depth 0 = base; recency = valid assignment count; flip compares the newest two valid records (2+ only).',section,'label-types-note');
+      html('p',computation?'Select labels of nodes changed by CF-triggered rules.':retraction?axis===2?'Select a column or label count to highlight premises and recomputation effects.':'Select a column or label count to highlight downstream conclusions.':'Select a column to filter the graph or a cell to narrow it by value. Depth 0 contains base facts. Recency counts valid records. Flip compares the two newest records.',section,'label-types-note');
     }
     const targets=new Set(graph.nodes.filter(n=>{
       const count=live(n.id).length,changed=prior[n.id]!==after.values[n.id];

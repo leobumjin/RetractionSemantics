@@ -1,11 +1,7 @@
 (() => {
   const tasks = [
   {
-    "question": "What is the query node’s resolved label after propagation: U, T or F?",
-    "before": "Base beliefs",
-    "after": "Initial inference",
     "step": "1_base_infer",
-    "detail": "Infer from the base facts. If multiple valid records assign values, return the newest valid value.",
     "groups": [
       [
         "Label",
@@ -13,7 +9,7 @@
       ],
       [
         "Depth",
-        "Depth 0 is the base; compare depth 1, 2 and beyond."
+        "Depth 0 contains the base facts. Compare depth 1, 2 and beyond."
       ],
       [
         "Recency",
@@ -23,15 +19,10 @@
         "Recency flip",
         "Whether the latest two valid assignments have different values."
       ]
-    ],
-    "extension": null
+    ]
   },
   {
-    "question": "What is the query conclusion’s resolved label after forward retraction: U, T or F?",
-    "before": "Before cancelling the source belief",
-    "after": "Forward retraction",
     "step": "2_forward_retract",
-    "detail": "Retract invalid downstream support and restore the newest surviving valid assignment. Return U only if no valid record remains.",
     "groups": [
       [
         "Distance",
@@ -45,15 +36,10 @@
         "Target label",
         "Predict U, T or F after support maintenance. A changed justification can still leave the same label."
       ]
-    ],
-    "extension": null
+    ]
   },
   {
-    "question": "What is the query premise’s resolved label after the specified backward cut: U, T or F?",
-    "before": "After forward retraction",
-    "after": "Backward retraction",
     "step": "3_backward_retract",
-    "detail": "Apply the cumulative cut, then resolve the query premise from surviving support. No new rules fire during this step.",
     "groups": [
       [
         "Cut depth",
@@ -65,86 +51,67 @@
       ],
       [
         "Target label",
-        "Predict the resolved U/T/F label; cutting an edge does not automatically remove its source belief."
+        "Predict the resolved U/T/F label. Cutting an edge does not automatically remove its source belief."
       ]
-    ],
-    "extension": null
+    ]
   },
   {
-    "question": "What is the query node’s resolved label after CF rule propagation: U, T or F?",
-    "before": "After backward retraction",
-    "after": "CF computation",
     "step": "4_recompute",
-    "detail": "Predict labels changed by rules triggered by the CF assignment. Continue only while resolved values change.",
     "groups": [
-      ["Distance from CF", "1 hop · 2 hops · 3+ rule hops from the CF node."],
-      ["Before computation", "Compare with the state immediately before CF-triggered computation."],
-      ["Target label", "Predict the resolved label of nodes changed by CF-triggered rules."]
-    ],
-    "extension": null
+      [
+        "Distance from CF",
+        "1 hop · 2 hops · 3+ rule hops from the CF node."
+      ],
+      [
+        "Before computation",
+        "Compare with the state immediately before CF-triggered computation."
+      ],
+      [
+        "Target label",
+        "Predict the resolved label of nodes changed by CF-triggered rules."
+      ]
+    ]
   }
 ];
   const tabs = [...document.querySelectorAll('.task-tabs button')];
   const ns='http://www.w3.org/2000/svg';
-  const wheel=document.createElementNS(ns,'svg');
-  wheel.setAttribute('viewBox','0 0 300 300');wheel.setAttribute('role','group');wheel.setAttribute('aria-label','Four evaluation abilities; select a category');
-  document.getElementById('task-wheel').appendChild(wheel);
-  const wheelParts=[];
-  const labels=['Propagation','Conclusion Retraction','Premise Retraction','CF Rule Propagation'];
-  const make=(tag,attrs,text,parent=wheel)=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text)e.textContent=text;parent.appendChild(e);return e;};
-  const wheelDefs=make('defs',{});
-  const point=(r,angle)=>[150+r*Math.cos(angle*Math.PI/180),150+r*Math.sin(angle*Math.PI/180)];
-  for(let i=0;i<4;i++){
-    const start=-90+i*90+3,end=-90+(i+1)*90-3;
-    const a=point(136,start),b=point(136,end),c=point(63,end),d=point(63,start);
-    const group=make('g',{class:`wheel-sector sector-${i}`,role:'button',tabindex:'0','aria-label':`T${i+1}. ${labels[i]}`,'aria-pressed':'false'});
-    make('path',{d:`M${a} A136 136 0 0 1 ${b} L${c} A63 63 0 0 0 ${d} Z`},null,group);
-    // Reverse the lower arcs so labels remain upright along the ring.
-    const reverse=i===1||i===2;
-    const lines=[['T1.','Propagation'],['T2. Conclusion','Retraction'],['T3. Premise','Retraction'],['T4. CF','Rule Propagation']][i];
-    lines.forEach((line,lineIndex)=>{
-      // On lower sectors, the outer arc is the second visual line.
-      const radius=reverse?(lineIndex===0?89:111):(lineIndex===0?113:91);
-      const labelStart=point(radius,reverse?end:start),labelEnd=point(radius,reverse?start:end);
-      const arcId=`task-label-arc-${i}-${lineIndex}`;
-      make('path',{id:arcId,d:`M${labelStart} A${radius} ${radius} 0 0 ${reverse?0:1} ${labelEnd}`},null,wheelDefs);
-      const text=make('text',{class:'wheel-arc-label','text-anchor':'middle',dy:reverse?'0':'5'},null,group);
-      make('textPath',{href:`#${arcId}`,startOffset:'50%'},line,text);
-    });
-    group.addEventListener('click',()=>select(i));
-    group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select(i);}});
-    wheelParts.push(group);
-  }
-  make('text',{x:150,y:145,'text-anchor':'middle',class:'wheel-center'},'Evaluate');
-  make('text',{x:150,y:166,'text-anchor':'middle',class:'wheel-center-sub'},'4 abilities');
-  const chatExamples=[
-    {setting:['Base: A = T','r1: A = T → B = F','Operation: initial propagation'],question:'After propagation, what is the label of node B?',label:'F'},
-    {setting:['Base: A = T','r1: A = T → B = T','r2: B = T → C = T'],question:'After cancelling B = T and retracting its dependent conclusions, what is the label of node C?',label:'U'},
-    {setting:['Base: A = T','r1: A = T → B = T','r2: B = T → C = T','CF: assign F to C','Operation: backward retraction, cut 1.0'],question:'After the backward cut, what is the label of node B?',label:'U'},
-    {setting:['Initial beliefs: A = T, C = F, D = T','r1: A = T → B = T','r2: B = F → C = T','r3: C = T → D = F','Before CF assignment: B = U (previous assignment retracted).','Other nodes retain their current values.'],question:'Set B = F. What is the label of node D?',label:'F'}
-  ];
+  const make=(tag,attrs,text,parent)=>{
+    const e=document.createElementNS(ns,tag);
+    Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+    if(text)e.textContent=text;
+    parent.appendChild(e);
+    return e;
+  };
+  const chatExamples={
+    0:{setting:['Base: A = T','r1: A = T → B = F','Operation: initial propagation'],question:'After propagation, what is the label of node B?',label:'F'},
+    3:{setting:['Initial beliefs: A = T, C = F, D = T','r1: A = T → B = T','r2: B = F → C = T','r3: C = T → D = F','Before CF assignment: B = U (previous assignment retracted).','Other nodes retain their current values.'],question:'Set B = F. What is the label of node D?',label:'F'}
+  };
   const definitions=[
-    ['T1. Propagation','Determine the query node’s resolved label after propagation from the base beliefs, following rule order and recency.','Operation: initial propagation. No counterfactual or cut is applied.'],
-    ['T2. Conclusion Retraction','Predict a downstream node’s label after cancelling a specified belief. Account for withdrawn support, recency restoration, and any optional RHP triggered by the restored value.','The query specifies the node and truth value to cancel, and the downstream node to evaluate.'],
-    ['T3. Premise Retraction','Predict an upstream premise’s label after retracting a conclusion’s support path at the selected cut depth. Account for surviving support, recency restoration, and optional RHP from restored premises.','The query specifies the conclusion and truth value to cancel, the cut depth, and the premise node to evaluate.'],
-    ['T4. CF Rule Propagation','Start the CF node at U by retracting its previous assignment. Keep other nodes’ current values, then assign the CF value and predict the labels changed by its rule propagation.','The query specifies the CF node, its assigned value, and a downstream node on the CF computation path.']
+    ['T1. Propagation','Which value follows from the base facts?', 'Apply the available rules in order. If several records support the query, take the newest valid one. No withdrawal or cut occurs here.',1],
+    ['T2. Conclusion retraction','What happens to a conclusion when a premise is withdrawn?', 'Follow the affected rules downstream. Remove invalid support and look for an earlier record. Only the optional RHP case propagates a restored value.',6],
+    ['T3. Premise retraction','What happens to a premise when support for its conclusion is cut?', 'Use the supplied depth to identify which upstream rules or facts to remove. Check the surviving records for the premise. The optional RHP case then follows its restored value.',7],
+    ['T4. Counterfactual propagation','What follows from the new assumption?', 'Begin with the target held at U. Assign the counterfactual value, then follow applicable rules. Continue from a visited node only when its value changes.',8]
   ];
   function updateDefinition(index){
-    const [title,task,input]=definitions[index];
+    const [title,task,input,rule]=definitions[index];
     document.getElementById('definition-task-title').textContent=title;
     document.getElementById('definition-task-text').textContent=task;
     document.getElementById('definition-input-context').textContent=input;
     const inputs=document.querySelector('.definition-inputs');
+    inputs.querySelector('a').href='../rules/#rule-'+rule;
     inputs.querySelectorAll('[data-task-input]').forEach(token=>token.remove());
-    if(index===1||index===2){const token=document.createElement('span');token.dataset.taskInput='cancelled-belief';token.textContent=index===2?'Conclusion to cancel + cut depth':'Belief to cancel (node + value)';inputs.insertBefore(token,inputs.lastElementChild);}
-    if(index===3){const token=document.createElement('span');token.dataset.taskInput='cf-assignment';token.textContent='CF node + assigned value';inputs.insertBefore(token,inputs.lastElementChild);}
-    document.getElementById('definition-output-text').textContent=index===3?'Return the query node’s resolved label after CF-triggered computation.':(index===1||index===2)?'Return the query node’s resolved label after retraction and any resulting propagation.':'One resolved label for the query node.';
-
+    const change=['','Belief to withdraw','Conclusion and cut depth','Counterfactual value'][index];
+    if(change) {
+      const token=document.createElement('span');
+      token.dataset.taskInput='change';
+      token.textContent=change;
+      inputs.insertBefore(token,inputs.lastElementChild);
+    }
   }
   function renderChatTokens(element,text){
     element.replaceChildren();
-    for(const token of text.split(/(\b[TF]\b|\br\d+\b|\b[A-E]\b)/g)){
-      if(token==='T'||token==='F'){
+    for(const token of text.split(/(\b[TFU]\b|\br\d+\b|\b[A-E]\b)/g)){
+      if(['T','F','U'].includes(token)){
         const span=document.createElement('span');span.className=`chat-value-${token}`;span.textContent=token;element.appendChild(span);
       }else if(/^r\d+$/.test(token)){
         const span=document.createElement('span');span.className='chat-rule-id chat-symbol-badge';span.textContent=token;element.appendChild(span);
@@ -193,8 +160,8 @@
       make('text',{x:bx,y:by+34,'text-anchor':'middle',class:'mini-rule-label'},'Cut 1.0',settingGraph);
     }
     const history=make('g',{'aria-label':`${premise?'B':'C'} history: ${recency?'older F, newest T':'T'}`},null,settingGraph);
-    const hx=premise?225:290,hy=premise?145:120;
-    make('text',{x:hx,y:hy-10,'text-anchor':'middle',class:'mini-rule-label'},'History',history);
+    const hx=premise?260:290,hy=premise?146:120;
+    make('text',{x:hx,y:hy-8,'text-anchor':'middle',class:'mini-rule-label'},'History',history);
     const values=recency?['T','F']:['T'];
     values.forEach((value,i)=>{
       const y=hy+i*27;
@@ -212,9 +179,6 @@
   let forwardRecompute=false,t2Recency=false,currentChatIndex=0;
   const chatModes={1:'none',2:'none'};
   document.querySelectorAll('[data-recompute]').forEach(button=>button.addEventListener('click',()=>{
-    forwardRecompute=button.dataset.recompute==='true';
-    t2Recency=button.dataset.recompute!=='none';
-    document.querySelectorAll('[data-recompute]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
     chatModes[currentChatIndex]=button.dataset.recompute;
     updateChat(currentChatIndex);
   }));
@@ -222,7 +186,7 @@
     currentChatIndex=index;
     const mode=chatModes[index]||'none';forwardRecompute=mode==='true';t2Recency=mode!=='none';
     document.querySelectorAll('[data-recompute]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.recompute===mode)));
-    document.querySelector('[data-recompute="false"]').textContent=index===2?'Premise Recency':'Conclusion Recency';
+    document.querySelector('[data-recompute="false"]').textContent=index===2?'Earlier premise support':'Earlier conclusion support';
     document.querySelector('[data-recompute="true"]').textContent=index===2?'RHP · Backward':'RHP · Forward';
     settingGraph.hidden=index===0;
     settingGraph.style.display=index>0?'block':'none';
@@ -237,27 +201,45 @@
       question:`Cancel C = T with cut depth 1.0. What is the label of node ${forwardRecompute?'D':'B'}?`,
       label:forwardRecompute?'T':t2Recency?'F':'U'
     }:chatExamples[index];
+    const why = [
+      'A is true, so r1 assigns F to B.',
+      forwardRecompute ? 'C falls back to F. With RHP enabled, r4 now assigns T to D.'
+        : t2Recency ? 'With B withdrawn, r3 loses its premise. The earlier F from r2 still supports C.'
+        : 'With B withdrawn, r3 loses its premise. Nothing else supports C.',
+      forwardRecompute ? 'B falls back to F. With RHP enabled, r4 now assigns T to D.'
+        : t2Recency ? 'The cut removes support for B = T. The earlier F from r1 survives.'
+        : 'The cut removes support for B = T. No other record supports B.',
+      'The assumption B = F activates r2, giving C = T. Rule r3 then gives D = F.'
+    ][index];
+    document.getElementById('definition-output-text').textContent=example.question;
+    document.querySelector('.definition-answer').textContent=JSON.stringify({label:example.label});
+    document.getElementById('definition-reason').textContent=why;
+    document.getElementById('chat-reason').textContent=why;
+    document.getElementById('chat-policy').textContent=index===1||index===2
+      ? forwardRecompute ? 'After restoring a value, run RHP.' : 'Restore surviving values without fresh propagation.'
+      : '';
     renderChatTokens(document.querySelector('.agent-setting>code'),example.setting.join('\n'));
     renderChatTokens(document.querySelector('.user-message .message-content p'),example.question);
     renderChatTokens(document.querySelector('.agent-json'),JSON.stringify({label:example.label}));
   }
-  function select(index, focus = false) {
+  function select(index, focus = false, updateLink = true) {
     tabs.forEach((tab,i) => {tab.setAttribute('aria-selected', String(i===index));tab.tabIndex=i===index?0:-1;});
-    wheelParts.forEach((part,i)=>part.setAttribute('aria-pressed',String(i===index)));
+    if (updateLink) {
+      const url = new URL(location.href);
+      url.searchParams.set('task',index+1);
+      url.hash = document.querySelector('.task-view-tabs [aria-selected="true"]').getAttribute('aria-controls');
+      history.replaceState(null,'',url);
+    }
     window.SymRevTaskGraph.select(index);
     document.getElementById('t2-variants').hidden=index!==1&&index!==2;
     updateChat(index);
     updateDefinition(index);
-    document.getElementById('task-details').hidden=true;
-    const task=tasks[index];
     document.getElementById('task-panel').setAttribute('aria-labelledby',tabs[index].id);
-    for(const [id,value] of [['task-question',task.question],['task-before',task.before],['task-after',task.after],['task-detail',task.detail],['task-step',`Current query_step: ${task.step}`]])document.getElementById(id).textContent=value;
+    const task=tasks[index];
+    document.getElementById('task-step').textContent=task.step;
     const groups=document.getElementById('task-strata');groups.replaceChildren();
-    const heading=document.createElement('h4');heading.textContent='Evaluation groups';groups.appendChild(heading);
     const list=document.createElement('dl');groups.appendChild(list);
     task.groups.forEach(([name,description])=>{const row=document.createElement('div'),term=document.createElement('dt'),detail=document.createElement('dd');term.textContent=name;detail.textContent=description;row.append(term,detail);list.appendChild(row);});
-    const extension=document.getElementById('task-extension');extension.replaceChildren();extension.hidden=!task.extension;
-    if(task.extension){const title=document.createElement('h4'),text=document.createElement('p');title.textContent=task.extension[0];text.textContent=task.extension[1];extension.append(title,text);}
     if(focus)tabs[index].focus();
   }
   tabs.forEach((tab,index) => {
@@ -271,5 +253,6 @@
       if(next!==undefined){event.preventDefault();select(next,true);}
     });
   });
-  select(0);
+  const initialTask=Number(new URLSearchParams(location.search).get('task'))-1;
+  select(tabs[initialTask] ? initialTask : 0, false, false);
 })();

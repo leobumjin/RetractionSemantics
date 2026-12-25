@@ -1,37 +1,123 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Model inputs, four phase-local questions, answer format and evaluation protocol for RetractionSemantics."><title>Task Statement · RetractionSemantics</title><link rel="stylesheet" href="../styles.css?v=24"><link rel="stylesheet" href="tasks.css?v=43"></head>
-<body class="version-page task-page"><nav><a href="../" class="home-link"><span aria-hidden="true">←</span> <span class="wordmark">Retraction<span>Semantics</span></span></a>
-<a class="statement-link" href="../rules/">Rule Statement <span aria-hidden="true">→</span></a></nav><main>
-<section aria-labelledby="task-title"><h2 id="task-title">Task Statement</h2><p class="task-intro">Each task asks for the value of one belief. Follow the <a href="../rules/">rules</a> to infer its initial value, trace what changes when support is withdrawn, or reason from a new assumption.</p>
-
-</section>
-<div class="task-browser shared-task-browser">
-<div class="task-navigation"><div id="task-wheel" class="task-wheel"></div><div class="task-tabs" role="tablist" aria-label="Evaluation task" aria-orientation="vertical">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare Edit and Rebuild on one worked example. Inspect the requested stages, response format and four practice tasks.">
+  <title>Task Statement · RetractionSemantics</title>
+  <link rel="icon" href="../assets/logo.webp" type="image/webp">
+  <link rel="stylesheet" href="tasks.css?v=45">
+  <link rel="stylesheet" href="../statements.css?v=1">
+</head>
+<body class="task-page">
+<nav aria-label="Project">
+  <a href="../" class="home-link"><span aria-hidden="true">←</span> <span class="wordmark">Retraction<span>Semantics</span></span></a>
+  <a class="statement-link" href="../rules/">Rule Statement <span aria-hidden="true">→</span></a>
+</nav>
+<main>
+  <section aria-labelledby="task-title">
+    <h1 id="task-title">Task Statement</h1>
+    <p class="intro">Given the same beliefs and the same withdrawal, what should a model report? The answer depends on the assigned procedure and when we ask.</p>
+    <section class="lesson trace" id="library-trace" aria-labelledby="trace-title">
+      <div>
+        <h2 id="trace-title">Can visitors borrow books?</h2>
+        <p>It’s Monday. The <a href="../rules/#library-rules">library rules</a> say the library opens on Mondays (R1), allows borrowing when open (R2) and forbids it when closed (R3).</p>
+        <p>Withdraw “The library is open.” <a href="../#procedures">Edit</a> finds no other support for borrowing. Rebuild starts from Monday. It keeps the stored answer because this pass never reaches borrowing.</p>
+        <p>After cutting R1, assume the library is closed. Once this counterfactual (CF) activates R3, both procedures agree again.</p>
+      </div>
+      <div>
+        <table class="trace-table">
+          <caption>How the stored answers change</caption>
+          <thead>
+            <tr><th scope="col" rowspan="2">Stage</th><th scope="col" rowspan="2">Open?<small>P2 · Both</small></th><th scope="colgroup" colspan="2">Borrow? <small>P3</small></th></tr>
+            <tr><th scope="col">Edit</th><th scope="col">Rebuild</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="../rules/#rule-1">Initial beliefs</a></th><td class="true">T</td><td class="true">T</td><td class="true">T</td></tr>
+            <tr><th scope="row"><a href="../rules/#rule-3">Withdraw P2</a></th><td class="unknown">U</td><td class="true">T</td><td class="true">T</td></tr>
+            <tr class="diverge"><th scope="row"><a href="../rules/#rule-6">Forward retraction</a></th><td class="unknown">U</td><td class="unknown">U</td><td class="true">T</td></tr>
+            <tr class="diverge"><th scope="row"><a href="../rules/#rule-7">Cut R1 · depth 0.5</a></th><td class="unknown">U</td><td class="unknown">U</td><td class="true">T</td></tr>
+            <tr class="diverge"><th scope="row"><a href="../rules/#rule-5">Assign P2 = F</a></th><td class="false">F</td><td class="unknown">U</td><td class="true">T</td></tr>
+            <tr><th scope="row"><a href="../rules/#rule-8">Propagate from P2</a></th><td class="false">F</td><td class="false">F</td><td class="false">F</td></tr>
+          </tbody>
+        </table>
+        <p class="truth-key"><span><b class="true">T</b> True</span><span><b class="false">F</b> False</span><span><b class="unknown">U</b> Unknown</span></p>
+      </div>
+    </section>
+  </section>
+  <section id="paper-task" aria-labelledby="format-title">
+    <h2 id="format-title">What does the model return?</h2>
+    <div class="paper-format">
+      <div>
+        <p>The model receives the rules, active facts, ordered histories, procedure, intervention and IDs to report. For an isolated stage, the model receives the correct starting state. A complete run proceeds without corrections. The final query reads the stored answers after propagation.</p>
+        <p><strong>Structured chain of thought (CoT)</strong> returns all requested stages together. <strong>MultiTurn</strong> returns one stage object per turn. Only the backward stage lists the rules in the cut.</p>
+        <a class="next-example" href="https://github.com/leobumjin/RetractionSemantics/blob/main/experiments/iclr2027/symret/prompts.py">Read the paper prompts ↗</a>
+      </div>
+      <figure>
+        <figcaption>Example response · Edit after forward retraction</figcaption>
+        <pre><code>{
+  "stages": [{
+    "stage": "forward",
+    "reason": "P2 is U, so R2 no longer supports P3.",
+    "nodes": [{"node": "P3", "value": "U"}],
+    "rule_ids": []
+  }]
+}</code></pre>
+      </figure>
+    </div>
+  </section>
+  <section id="practice" aria-labelledby="practice-title">
+    <h2 id="practice-title">Four practice tasks</h2>
+    <p class="subhead">Try one operation at a time with a single query. These examples use compact label answers. The optional <a href="../rules/#rule-4">history-based propagation (RHP)</a> examples let a restored value trigger new rules. The paper compares cut depths 0.5 and 1.0.</p>
+<div class="task-browser shared-task-browser browse">
+<div class="task-navigation"><div class="task-tabs index" role="tablist" aria-label="Practice task" aria-orientation="vertical">
 <button type="button" role="tab" id="task-tab-1" aria-controls="task-panel" aria-selected="true"><span>T1.</span> Propagation</button>
 <button type="button" role="tab" id="task-tab-2" aria-controls="task-panel" aria-selected="false" tabindex="-1"><span>T2.</span> Conclusion Retraction</button>
 <button type="button" role="tab" id="task-tab-3" aria-controls="task-panel" aria-selected="false" tabindex="-1"><span>T3.</span> Premise Retraction</button>
-<button type="button" role="tab" id="task-tab-4" aria-controls="task-panel" aria-selected="false" tabindex="-1"><span>T4.</span> CF Rule Propagation</button>
+<button type="button" role="tab" id="task-tab-4" aria-controls="task-panel" aria-selected="false" tabindex="-1"><span>T4.</span> Counterfactual Propagation</button>
 </div></div><div id="task-panel" class="task-content" role="tabpanel" aria-labelledby="task-tab-1" tabindex="0">
 <div class="task-view-tabs" role="tablist" aria-label="Task Statement view">
-<button type="button" role="tab" id="view-definition" aria-controls="task-definition" aria-selected="true">Task Definition</button>
-<button type="button" role="tab" id="view-chat" aria-controls="chat-format" aria-selected="false" tabindex="-1">Chat Format</button>
-<button type="button" role="tab" id="view-explore" aria-controls="label-explore" aria-selected="false" tabindex="-1">Label Explore</button>
+<button type="button" role="tab" id="view-definition" aria-controls="task-definition" aria-selected="true">Definition</button>
+<button type="button" role="tab" id="view-chat" aria-controls="chat-format" aria-selected="false" tabindex="-1">Example chat</button>
+<button type="button" role="tab" id="view-explore" aria-controls="label-explore" aria-selected="false" tabindex="-1">Explore labels</button>
 </div>
 
 <section id="task-definition" class="task-view definition-panel" role="tabpanel" aria-labelledby="view-definition" tabindex="0">
 <dl class="definition-list">
-<div><dt>Task</dt><dd><h3 id="definition-task-title">T1. Propagation</h3><p id="definition-task-text">Determine the query node’s resolved label after propagation from the base beliefs, following rule order and recency.</p></dd></div>
-<div><dt>Input</dt><dd><div class="definition-inputs"><a href="../rules/">Rule Statement</a><span>Signed rule graph</span><span>Initial base beliefs</span><span>Query node</span></div><p id="definition-input-context">Operation: initial propagation. No counterfactual or cut is applied.</p></dd></div>
-<div><dt>Output</dt><dd><p id="definition-output-text">One resolved label for the query node.</p><div class="definition-labels"><span><b>U</b> Unknown</span><span><b>T</b> True</span><span><b>F</b> False</span></div><code class="definition-answer">{"label": "T"}</code></dd></div>
+<div><dt>Question</dt><dd><h3 id="definition-task-title">T1. Propagation</h3><p id="definition-task-text">Which value follows from the base facts?</p></dd></div>
+<div><dt>Input</dt><dd><div class="definition-inputs"><a href="../rules/">Rule Statement</a><span>Signed rule graph</span><span>Initial base beliefs</span><span>Query node</span></div><p id="definition-input-context">Apply the available rules in order. If several records support the query, take the newest valid one. No withdrawal or cut occurs here.</p></dd></div>
+<div><dt>Output</dt><dd><p id="definition-output-text">After propagation, what is the label of node B?</p><div class="definition-labels"><span><b>U</b> Unknown</span><span><b>T</b> True</span><span><b>F</b> False</span></div><code class="definition-answer">{"label": "F"}</code><p id="definition-reason">A is true, so r1 assigns F to B.</p></dd></div>
 </dl>
 </section>
 <section id="chat-format" class="task-view evaluation-walkthrough" role="tabpanel" aria-labelledby="view-chat" tabindex="0" hidden>
-<div id="t2-variants" class="retraction-stages" role="group" aria-label="Conclusion retraction cases" hidden><button type="button" data-recompute="none" aria-pressed="true">No remaining support</button><button type="button" data-recompute="false" aria-pressed="false">Conclusion Recency</button><button type="button" data-recompute="true" aria-pressed="false">RHP · Forward</button></div>
+<div id="t2-variants" class="retraction-stages" role="group" aria-label="Retraction examples" hidden><button type="button" data-recompute="none" aria-pressed="true">No remaining support</button><button type="button" data-recompute="false" aria-pressed="false">Earlier support</button><button type="button" data-recompute="true" aria-pressed="false">RHP · Forward</button></div>
 <div class="agent-conversation" aria-label="Example interaction between user and reasoning agent">
-<div class="agent-message system-message"><div class="message-role"><span class="role-symbol" aria-hidden="true">S</span><strong>System</strong><span>Instruction + setting</span></div><div class="message-content"><p>The system instruction includes the <a href="../rules/" class="chat-rule-link">Rule Statement</a>. Resolve beliefs using the newest valid support. Return only the query node’s label as JSON.</p><div class="agent-setting"><span>Setting</span><code>Base: A = T<br>r1: A = T → B = F<br>Operation: initial propagation</code></div></div></div>
+<div class="agent-message system-message"><div class="message-role"><span class="role-symbol" aria-hidden="true">S</span><strong>System</strong><span>Instruction + setting</span></div><div class="message-content"><p>Use the <a href="../rules/" class="chat-rule-link">rules</a> to resolve the query from the newest valid support. <span id="chat-policy"></span> Return one label as JSON.</p><div class="agent-setting"><span>Setting</span><code>Base: A = T<br>r1: A = T → B = F<br>Operation: initial propagation</code></div></div></div>
 <div class="agent-message user-message"><div class="message-role"><strong>User</strong><svg class="chat-role-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="6" r="3"/><path d="M4 17v-2a6 6 0 0 1 12 0v2"/></svg></div><div class="message-content"><p>After propagation, what is the label of <code>B</code>?</p></div></div>
 <div class="agent-message assistant-message"><div class="message-role"><strong>Agent</strong><svg class="chat-role-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2v3M7 2h6"/><rect x="3" y="5" width="14" height="12" rx="4"/><path d="M7 9v2M13 9v2M7 14h6"/></svg></div><div class="message-content"><code class="agent-json">{"label": "F"}</code></div></div>
-</div></section>
-<section id="label-explore" class="task-view" role="tabpanel" aria-labelledby="view-explore" tabindex="0" hidden><div id="task-visual" class="task-visual" aria-label="Evaluation categories"></div><div id="task-details" hidden><div class="question-label">Ask the model</div><blockquote id="task-question">What is the query node’s resolved label after propagation: U, T or F?</blockquote><div class="endpoint-pair"><div><span>Input state</span><strong id="task-before">Base beliefs</strong></div><span aria-hidden="true">→</span><div><span>Predict label at</span><strong id="task-after">Initial inference</strong></div></div><p id="task-detail">Infer from the base facts and return the query node’s resolved U/T/F label.</p><div id="task-strata" class="task-strata"></div><div id="task-extension" class="task-extension" hidden></div><code id="task-step">query_step: 1_base_infer</code></div></section>
+</div>
+<p><strong>Why this answer?</strong> <span id="chat-reason"></span></p>
+</section>
+<section id="label-explore" class="task-view" role="tabpanel" aria-labelledby="view-explore" tabindex="0" hidden><div id="task-visual" class="task-visual" aria-label="Evaluation categories"></div>
+<details class="groups"><summary>What do the label groups mean?</summary>
+<div id="task-strata"></div><code id="task-step"></code></details>
+</section>
 </div></div>
-</main><footer><a href="../" class="home-link"><span aria-hidden="true">←</span> <span class="wordmark">Retraction<span>Semantics</span></span></a> · <a href="../rules/">Rule Statement</a> · <a href="../v1/">v1</a></footer><script src="view-tabs.js?v=1"></script><script src="task-graph.js?v=43"></script><script src="tasks.js?v=33"></script><script src="../home-navigation.js?v=1"></script></body></html>
+  </section>
+  <section id="scoring" aria-labelledby="measure-title">
+    <h2 id="measure-title">How is an answer scored?</h2>
+    <p class="subhead">Compare each prediction with the symbolic answer for its assigned procedure. <strong>Belief maintenance</strong> measures accuracy when the value should stay the same. <strong>Belief update</strong> measures it when the value should change. In the forward row above, P3 tests update for Edit and maintenance for Rebuild.</p>
+    <p class="resources"><a href="../#results">Model results →</a> <a href="https://github.com/leobumjin/RetractionSemantics/blob/main/experiments/iclr2027/README.md#scoring-conventions">Scoring conventions ↗</a></p>
+  </section>
+</main>
+<footer>
+  <a href="../" class="home-link">← RetractionSemantics</a>
+  <a href="../#procedures">Edit and Rebuild</a>
+  <a href="../rules/">Rule Statement →</a>
+</footer>
+<script src="view-tabs.js?v=1"></script>
+<script src="task-graph.js?v=45"></script>
+<script src="tasks.js?v=45"></script>
+<script src="../home-navigation.js?v=1"></script>
+</body>
+</html>

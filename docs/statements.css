@@ -1,0 +1,114 @@
+/* Shared reading layout for the two research statements. */
+:root {
+  --ink: #212533;
+  --muted: #484e59;
+  --wine: #7e304a;
+  --green: #24624f;
+  --line: #d6d7db;
+  --rule: #858995;
+  --serif: Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+* { box-sizing: border-box }
+html { scroll-padding-top: 20px }
+body { margin: 0; background: white; color: var(--muted); font: 16px/1.65 system-ui, sans-serif }
+main, nav, footer { width: min(992px, 100% - 48px); margin-inline: auto }
+nav, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 23px 0 }
+nav { border-bottom: 1px solid var(--rule); font: 400 17px/1.25 var(--serif) }
+footer { margin-top: 40px; border-top: 1px solid var(--line); flex-wrap: wrap; font-size: 14px }
+.home-link { font-family: var(--serif); display: inline-flex; align-items: center; gap: .35em }
+nav .home-link { font-size: 25px }
+.wordmark { letter-spacing: -.035em }
+.wordmark span { color: var(--ink) }
+a { color: var(--wine); text-underline-offset: 3px; text-decoration-thickness: 1px }
+nav a, footer a, .resources a, .next-example, .trace-table a { text-decoration: none }
+a:hover { text-decoration: underline }
+button { font: inherit; cursor: pointer }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px }
+[hidden] { display: none !important }
+figure, p { margin: 0 }
+p { text-wrap: pretty }
+main p strong { color: var(--ink) }
+main > section, .task-page main > section { margin: 0 }
+main > section + section { border-top: 1px solid var(--line); padding-top: 30px }
+main .intro, main .subhead, main .lesson p, main .paper-format p {
+  color: var(--muted);
+  font: 400 15px/1.7 system-ui, sans-serif;
+}
+h1, main h2, .task-page main h2, .browse h3, .task-page .browse .definition-list h3 {
+  color: var(--ink);
+  font: 400 clamp(24px, 3vw, 29px)/1.23 var(--serif);
+  letter-spacing: -.02em;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+h1 { margin: 36px 0 13px; font-size: clamp(35px, 5vw, 46px) }
+main .intro { font-size: 17px; max-width: 780px }
+main .subhead { max-width: 820px }
+.lesson, .paper-format { display: grid; grid-template-columns: 1fr 1.16fr; gap: clamp(30px, 5vw, 65px); align-items: center }
+.lesson { margin: 28px 0 32px; padding-block: 26px; border-block: 1px solid var(--line) }
+.lesson > *, .paper-format > * { min-width: 0 }
+.lesson p + p, .paper-format p + p { margin-top: 12px }
+main .lesson .truth-key { display: flex; justify-content: center; gap: 28px; font-size: 13px }
+.truth-key b { margin-right: 2px; font: 700 15px var(--mono) }
+.true { color: var(--green) }
+.false { color: var(--wine) }
+.unknown { color: #596175 }
+.next-example, main .resources { display: inline-block; font: 600 13px/1.7 system-ui, sans-serif; margin-top: 13px }
+main .resources { display: flex; flex-wrap: wrap; gap: 8px 26px }
+table { border-collapse: collapse; width: 100%; font-size: 14px }
+th, td { border-bottom: 1px solid var(--line); padding: 9px 6px }
+th { color: var(--ink); font-weight: 550; text-align: left }
+tbody th { padding-left: 0 }
+table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.browse { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: clamp(23px, 4vw, 44px); margin: 26px auto 0; align-items: start }
+.browse .index { display: flex; flex-direction: column; gap: 0 }
+.browse .index button {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 5px 10px 12px;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--line);
+  text-align: left;
+  color: var(--muted);
+  font: 500 14px/1.5 system-ui, sans-serif;
+}
+.browse .index button span, .browse h3 span { color: var(--wine); font: 600 12px/1.5 var(--mono); white-space: nowrap }
+.browse .index button:hover { background: #f7f7f8 }
+.browse .index button[aria-selected="true"] { background: #f8f2f4; color: var(--wine); border-left-color: var(--wine); font-weight: 650 }
+.browse h3, .task-page .browse .definition-list h3 { font-size: 23px }
+.browse h3 span { margin-right: 8px }
+@media (max-width: 850px) {
+  .lesson, .paper-format { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  .lesson { margin-block: 24px }
+  .browse { grid-template-columns: minmax(0, 1fr); gap: 22px }
+  .browse .index { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2px 10px }
+  .browse .index button { font-size: 13px; padding-block: 7px; gap: 8px }
+  .browse .task-navigation { position: static; display: block }
+}
+@media (max-width: 600px) {
+  main, nav, footer { width: calc(100% - 36px) }
+  nav { font-size: 14px; padding: 18px 0; gap: 6px }
+  nav .home-link { font-size: clamp(16px, 4.9vw, 21px); gap: 4px }
+  footer { justify-content: center; font-size: 13px; gap: 10px 20px }
+  h1 { margin-top: 24px }
+  main .intro { font-size: 16px }
+  .lesson { padding-block: 21px }
+  .browse .index { gap: 2px 6px }
+  .browse .index button { padding: 8px 4px 8px 7px; gap: 6px; font-size: 12px; text-wrap: balance }
+  .browse .index button span { font-size: 11px }
+  .task-page .browse .definition-list h3, .browse h3 { font-size: 21px }
+}
+@media (max-width: 374px) {
+  nav { font-size: 12px }
+  nav .home-link { font-size: 15px }
+}
+@media print {
+  .browse, .browse .index, .lesson, .paper-format { display: block }
+  .browse .index, .task-navigation, .example-stages, .task-view-tabs { display: none }
+  .rule-statements > li[hidden] { display: block !important }
+  .rule-statements > li { break-inside: avoid; margin: 18px 0 }
+}
