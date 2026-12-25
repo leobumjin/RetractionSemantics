@@ -11,7 +11,8 @@
 
 <p align="center">
   <a href="https://leobumjin.github.io/SymRet-Dataset/">Project page</a> ·
-  <a href="https://leobumjin.github.io/SymRet-Dataset/#procedures">Compare Edit and Rebuild</a> ·
+  <a href="https://leobumjin.github.io/SymRet-Dataset/rules/">Rule Statement</a> ·
+  <a href="https://leobumjin.github.io/SymRet-Dataset/tasks/">Task Statement</a> ·
   <a href="https://leobumjin.github.io/SymRet-Dataset/#results">Model results</a>
 </p>
 
@@ -31,46 +32,28 @@
 
 ## What changes when support is withdrawn?
 
-SymRet (Symbolic Retraction) studies which beliefs should change when a
-conclusion loses its support. An earlier justification can become decisive
-again. In the [day pass example](https://leobumjin.github.io/SymRet-Dataset/#history),
-reversing the order of two earlier instructions changes the answer only
-after the pass is withdrawn.
+SymRet (Symbolic Retraction) studies which beliefs should change when
+evidence is withdrawn. In the [library example](https://leobumjin.github.io/SymRet-Dataset/#history),
+two libraries post “Open” at noon, then both withdraw that notice. The
+latest remaining notice says “Closed” at one library and “Open” at the
+other. Only the order of their earlier notices differs.
 
-We compare two procedures on the same reasoning state. **Edit** follows
-the dependencies affected by the withdrawal. **Rebuild** restarts from
-the base facts and retains stored values at nodes it never revisits.
-The two procedures can prescribe different answers, so we score each
-against its own symbolic reference.
+We [compare two procedures](https://leobumjin.github.io/SymRet-Dataset/#procedures)
+on the same reasoning state. **Edit** follows the dependencies affected by
+the withdrawal. **Rebuild** restarts from the base facts and retains stored
+values at nodes it never revisits. The two procedures can prescribe different
+answers, so we score each against its own symbolic reference.
 
 Across the four models, forward retraction under Edit yielded **36–85%**
 accuracy on true or false beliefs that should stay fixed and **2–8%**
 on beliefs that should change. See the [reported results](experiments/iclr2027/reference/main.csv).
 
-## Paper data
-
-The [paper inputs](experiments/iclr2027/inputs/) preserve the graphs, ordered
-support histories, interventions and query selections used in the study.
-Each row counts distinct graphs or theories. The symbolic and English
-representations of a synthetic graph share the same answers and count once.
-
-| Source | Train | Validation | Test |
-| :--- | ---: | ---: | ---: |
-| [Synthetic](experiments/iclr2027/inputs/synthetic.jsonl.gz) | 100 | 100 | 500 |
-| [ProofWriter](experiments/iclr2027/inputs/proofwriter.jsonl.gz) | 100 | 87 | 944 |
-| [BoardGameQA](experiments/iclr2027/inputs/boardgameqa.jsonl.gz) | 84 | 70 | 291 |
-| **Total** | **284** | **257** | **1,735** |
-
-The separate [history experiment](experiments/iclr2027/inputs/history.json.gz)
-uses 100 validation and 1,000 test graphs. For each graph, we vary the order
-of past support while holding the current beliefs and the withdrawal fixed.
-A control pair tests whether the model can also preserve the same answer.
-
-See the [input schema and example](experiments/iclr2027/inputs/README.md)
-to inspect a test graph and compute its reference answers. Each queried
-belief can be true (T), false (F) or unknown (U).
-
 ## Reproduce the experiments
+
+The [paper inputs](experiments/iclr2027/inputs/README.md) include synthetic
+graphs, theories from ProofWriter and BoardGameQA, and a separate history
+experiment. The input guide describes the splits, support histories and
+queries, with an example for computing reference answers.
 
 Run these commands from the repository root with Python 3.11 or later.
 They use the standard library to list the runs, show a model prompt and
@@ -91,7 +74,7 @@ GRPO, cut depth and history-matched pairs.
 | :--- | :--- |
 | [Experiment code](experiments/iclr2027/symret/) | Symbolic procedures, prompts, inference, training and scoring |
 | [Reported results](experiments/iclr2027/reference/) | Means from the main tables, cut-depth comparison and appendix |
-| [Project website](docs/) | Interactive examples and results. Run `bash shells/serve.sh` to preview locally. |
+| [Project website](docs/) | Worked examples, rule and task definitions, and results. Run `bash shells/serve.sh` to preview locally. |
 
 ---
 

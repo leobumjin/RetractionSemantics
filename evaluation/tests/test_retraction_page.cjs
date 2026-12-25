@@ -1,92 +1,50 @@
-/* Exercise the homepage diagram offline, including both retraction procedures. */
+/* The overview should explain both comparisons in its initial HTML. */
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
 
-class Element {
-  children = [];
-  attrs = {};
-  dataset = {};
-  events = {};
-  classList = {toggle() {}};
-  style = {setProperty() {}};
-  setAttribute(key, value) {
-    this.attrs[key] = String(value);
-    if (key === 'data-operation') this.dataset.operation = value;
-  }
-  removeAttribute(key) { delete this.attrs[key]; }
-  appendChild(child) { this.children.push(child); }
-  replaceChildren(...children) { this.children = children; }
-  append(text) { this.children.push(text); }
-  addEventListener(name, handler) { this.events[name] = handler; }
-  getTotalLength() { return 100; }
-  getPointAtLength(x) { return {x, y: 0}; }
+const read = file => fs.readFileSync(path.join(__dirname, '../../docs', file), 'utf8');
+const home = read('index.html');
+
+function example(id) {
+  const section = home.match(new RegExp(`<section[^>]*id="${id}"[^>]*>([\\s\\S]*?)</section>`));
+  assert.ok(section, `Missing ${id} example`);
+  assert.doesNotMatch(section[0], /<(button|input|select|details)\b|\shidden\b/);
+  return section[1];
 }
 
-function diagram() {
-  const ids = {};
-  const find = id => ids[id] ??= new Element();
-  const methods = ['edit', 'cached_rebuild'].map(value => Object.assign(new Element(), {value}));
-  const document = {
-    getElementById: find,
-    createElement: () => new Element(),
-    createElementNS: () => new Element(),
-    querySelectorAll: () => methods,
-    querySelector: selector => selector.startsWith('input') ? methods[0] : find(selector),
-    addEventListener() {},
-  };
-  let tick;
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../docs/process.js'), 'utf8'), {
-    document,
-    requestAnimationFrame(callback) { tick = callback; },
-    cancelAnimationFrame() { tick = undefined; },
+test('withdrawing the same notice reveals the last remaining notice in each history', () => {
+  const rows = [...example('history').matchAll(/<tr>([\s\S]*?)<\/tr>/g)].slice(1);
+  const cases = rows.map(([, row]) => {
+    const [earlier, before, after] = [...row.matchAll(/<td>(.*?)<\/td>/g)]
+      .map(([, cell]) => cell.replace(/<[^>]+>/g, '').trim());
+    const history = earlier.split(/\s*→\s*/);
+    assert.equal(after, history.at(-1));
+    return {history, before, after};
   });
-  const svg = find('revision-graph');
-  const nodes = svg.children.filter(e => e.attrs.role === 'img');
-  return {
-    values: () => nodes.map(e => e.children.find(c => c.attrs.class === 'single-value').textContent).join(''),
-    count: () => find('stage-explanation').children[0].textContent,
-    select: i => find('.process-steps').children[i].events.click(),
-    rebuild: () => methods[1].events.change(),
-    play: () => find('play-process').events.click(),
-    isPlaying: () => Boolean(tick),
-    advance: time => tick(time),
-  };
-}
-
-test('the same withdrawal has different effects before the new assumption', () => {
-  const d = diagram();
-  // Node order A, C, D, E, F, G, H. Reference states from the paper oracle at cut 1.0.
-  assert.equal(d.values(), 'TUUUUUU');
-  assert.match(d.count(), /^3 of 6/);
-  d.select(0);
-  assert.equal(d.values(), 'TTTTTUU');
-  d.select(2);
-  assert.equal(d.values(), 'TUFUUFF');
-  assert.match(d.count(), /^5 of 6/);
-  d.rebuild();
-  assert.equal(d.values(), 'TUFTTFF');
-  assert.match(d.count(), /^3 of 6/);
-  d.select(1);
-  assert.equal(d.values(), 'TUUTTUU');
-  assert.match(d.count(), /^1 of 6/);
-  d.select(0);
-  assert.equal(d.values(), 'TTTTTUU');
+  assert.equal(cases.length, 2);
+  assert.deepEqual(cases[0].history, [...cases[1].history].reverse());
+  assert.equal(cases[0].before, cases[1].before);
+  assert.notEqual(cases[0].after, cases[1].after);
 });
 
-test('playback runs once and changing procedure stops it at the selected stage', () => {
-  const d = diagram();
-  assert.equal(d.isPlaying(), false);
-  d.play();
-  for (let time = 0; time <= 20000 && d.isPlaying(); time += 200) d.advance(time);
-  assert.equal(d.isPlaying(), false);
-  assert.equal(d.values(), 'TUFUUFF');
-  d.play();
-  d.advance(0);
-  d.advance(4500);
-  d.rebuild();
-  assert.equal(d.isPlaying(), false);
-  assert.equal(d.values(), 'TUUTTUU');
+test('Edit and Rebuild show both borrowing answers without playback or a selection', () => {
+  const comparison = example('procedures');
+  const answers = [...comparison.matchAll(/<h3>(\w+)<\/h3>\s*<p class="answer"><strong[^>]*>(\w+)<\/strong>/g)];
+  assert.deepEqual(answers.map(([, method, answer]) => [method, answer]), [
+    ['Edit', 'Unknown'], ['Rebuild', 'Allowed'],
+  ]);
+  assert.doesNotMatch(home, /process\.js/);
+});
+
+test('the paper links lead to the rule and task statements and their examples', () => {
+  const paper = home.split('id="history"')[0];
+  for (const page of ['rules', 'tasks']) {
+    assert.ok(paper.includes(`href="${page}/"`));
+    const statement = read(`${page}/index.html`);
+    for (const [, fragment] of home.matchAll(new RegExp(`href="${page}/#([^"]+)"`, 'g'))) {
+      assert.ok(statement.includes(`id="${fragment}"`), `Missing ${page}/#${fragment}`);
+    }
+  }
 });
